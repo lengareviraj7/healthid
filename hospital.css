@@ -1,0 +1,195 @@
+/* Hospital portal specific */
+
+/* Reuse sidebar/dashboard styles from patient.css but keep it self-contained */
+.dashboard-body{display:flex;min-height:100vh;background:var(--bg)}
+.sidebar{
+  width:240px;flex-shrink:0;background:var(--bg-2);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.sidebar-logo{
+  display:flex;align-items:center;gap:.6rem;padding:1.25rem;
+  border-bottom:1px solid var(--border);
+}
+.logo-icon.h{background:linear-gradient(135deg,#3b82f6,#8b5cf6)}
+.sidebar-nav{flex:1;padding:1rem .75rem;display:flex;flex-direction:column;gap:.15rem}
+.snav-item{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.7rem .9rem;border-radius:10px;color:var(--text-2);font-size:.88rem;font-weight:500;
+  transition:all .2s;cursor:pointer;
+}
+.snav-item:hover,.snav-item.active{background:rgba(59,130,246,.08);color:var(--text)}
+.snav-item.active{color:var(--blue);border-left:3px solid var(--blue);padding-left:calc(.9rem - 3px)}
+.snav-icon{font-size:1rem;width:20px;text-align:center}
+.snav-divider{height:1px;background:var(--border);margin:.5rem 0}
+.sidebar-user{display:flex;align-items:center;gap:.75rem;padding:1rem 1.25rem;border-top:1px solid var(--border)}
+.su-avatar{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#0ea5e9);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:#000;flex-shrink:0}
+.su-name{font-size:.82rem;font-weight:700}
+.su-id{font-size:.68rem;color:var(--blue);font-weight:600}
+.su-logout{margin-left:auto;color:var(--text-3);font-size:1rem;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);transition:all .2s}
+.su-logout:hover{color:var(--text)}
+
+.dash-main{flex:1;overflow-y:auto;padding:1.5rem;display:flex;flex-direction:column;gap:1.5rem}
+.dash-topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.dash-greeting{font-size:1.2rem;font-weight:700;font-family:'Space Grotesk',sans-serif}
+.dash-date{font-size:.8rem;color:var(--text-3);margin-top:.15rem}
+.dash-topbar-actions{display:flex;align-items:center;gap:.75rem}
+
+/* Hospital Stats */
+.hosp-stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.hstat-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.25rem;display:flex;flex-direction:column;align-items:flex-start;
+}
+.hstat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:.75rem}
+.hstat-num{font-size:1.6rem;font-weight:900;font-family:'Space Grotesk',sans-serif;margin-bottom:.2rem}
+.hstat-label{font-size:.72rem;color:var(--text-3);font-weight:600}
+
+/* Mid Row */
+.hosp-mid-row{display:grid;grid-template-columns:1fr 340px;gap:1.25rem;align-items:start}
+.reports-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem}
+.panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+.panel-header h3{font-size:1rem}
+
+/* Patient Queue */
+.patient-queue{overflow-x:auto}
+.pq-header{
+  display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr 80px;
+  gap:1rem;padding:.5rem .75rem;
+  font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);font-weight:700;
+}
+.pq-row{
+  display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr 80px;
+  gap:1rem;align-items:center;padding:.75rem;
+  border:1px solid var(--border);border-radius:10px;margin-bottom:.5rem;
+  background:var(--bg-2);transition:all .2s;
+}
+.pq-row:hover{border-color:var(--border-2);background:rgba(255,255,255,.02)}
+.pq-patient{display:flex;align-items:center;gap:.6rem}
+.pq-av{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--accent),#0ea5e9);
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:#000;flex-shrink:0;
+}
+.pq-name{font-size:.85rem;font-weight:700}
+.pq-age{font-size:.68rem;color:var(--text-3)}
+.pq-id{font-size:.78rem;font-weight:600;color:var(--accent);font-family:monospace}
+.pq-doc{font-size:.8rem;color:var(--text-2)}
+.pq-status{padding:.2rem .6rem;border-radius:5px;font-size:.65rem;font-weight:800}
+.pq-status.consulting{background:rgba(0,212,154,.1);color:var(--accent)}
+.pq-status.waiting{background:rgba(245,158,11,.1);color:#f59e0b}
+.pq-status.done{background:rgba(59,130,246,.1);color:var(--blue)}
+.pq-status.pending{background:rgba(239,68,68,.1);color:var(--red)}
+.pq-btn{
+  background:var(--bg-card);border:1px solid var(--border);color:var(--text-2);
+  padding:.3rem .8rem;border-radius:7px;cursor:pointer;font-size:.78rem;font-weight:600;transition:all .2s;
+}
+.pq-btn:hover{border-color:var(--blue);color:var(--blue)}
+
+/* Consent Requests */
+.consent-req{display:flex;align-items:center;gap:.75rem;padding:.75rem;background:var(--bg-2);border:1px solid var(--border);border-radius:10px}
+.cr-icon{font-size:1.1rem}
+.cr-name{font-size:.85rem;font-weight:700}
+.cr-sub{font-size:.7rem;color:var(--text-3)}
+.cr-approve{
+  background:rgba(0,212,154,.1);border:1px solid rgba(0,212,154,.3);color:var(--accent);
+  padding:.3rem .75rem;border-radius:7px;font-size:.75rem;font-weight:700;cursor:pointer;transition:all .2s;
+  white-space:nowrap;flex-shrink:0;
+}
+.cr-approve:hover{background:rgba(0,212,154,.2)}
+.cr-approve.approved{background:var(--accent);color:#000}
+
+/* Analytics mini */
+.am-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem}
+.am-item{background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:.75rem}
+.am-num{font-size:1.3rem;font-weight:800;font-family:'Space Grotesk',sans-serif;color:var(--accent)}
+.am-label{font-size:.7rem;color:var(--text-3)}
+.mini-bar-chart{display:flex;align-items:flex-end;gap:.5rem;height:60px;margin-bottom:.3rem}
+.mbc-bar{
+  flex:1;background:linear-gradient(to top,var(--accent),rgba(0,212,154,.3));
+  border-radius:5px 5px 0 0;position:relative;
+}
+.mbc-day{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:.6rem;color:var(--text-3)}
+
+/* Upload form */
+.upload-form{display:flex;flex-direction:column;gap:.9rem}
+.uf-group{display:flex;flex-direction:column;gap:.35rem}
+.uf-group label{font-size:.78rem;font-weight:600;color:var(--text-2);text-transform:uppercase;letter-spacing:.06em}
+.uf-group input,.uf-group select{
+  background:var(--bg-2);border:1px solid var(--border-2);color:var(--text);
+  padding:.7rem .9rem;border-radius:10px;font-size:.9rem;font-family:inherit;
+  transition:border-color .2s;
+}
+.uf-group input:focus,.uf-group select:focus{outline:none;border-color:var(--accent)}
+.upload-dropzone{
+  border:2px dashed var(--border-2);border-radius:12px;padding:2rem;text-align:center;
+  position:relative;cursor:pointer;transition:all .2s;
+}
+.upload-dropzone:hover{border-color:var(--accent);background:rgba(0,212,154,.04)}
+.dz-icon{font-size:2rem;margin-bottom:.5rem}
+.dz-text{font-size:.9rem;font-weight:600;margin-bottom:.25rem}
+.dz-sub{font-size:.75rem;color:var(--text-3)}
+
+/* Modals */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:2000;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--bg-card);border:1px solid var(--border);border-radius:24px;padding:2rem;width:100%;max-width:480px;position:relative;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--bg-2);border:1px solid var(--border);color:var(--text-2);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.modal-close:hover{color:var(--text);border-color:var(--border-2)}
+.notif-count{background:var(--red);color:#fff;border-radius:5px;padding:.2rem .5rem;font-size:.7rem;font-weight:800}
+
+.otp-section{background:rgba(0,212,154,.04);border:1px solid rgba(0,212,154,.15);border-radius:12px;padding:1rem;display:none;flex-direction:column;gap:.75rem}
+
+/* ── Tablet ─────────────────────────────────────────────── */
+@media(max-width:1024px){
+  .hosp-stats-row{grid-template-columns:repeat(3,1fr)}
+  .hosp-mid-row{grid-template-columns:1fr}
+}
+
+/* ── Mobile ─────────────────────────────────────────────── */
+@media(max-width:768px){
+  .sidebar{display:none}
+  .mob-topbar{display:flex}
+  .mobile-bottom-nav{display:flex}
+  .dash-main{padding:1rem 1rem calc(5rem + env(safe-area-inset-bottom))}
+
+  /* Stats: 2 columns on tablet-mobile */
+  .hosp-stats-row{grid-template-columns:1fr 1fr}
+  .hstat-num{font-size:1.3rem}
+
+  /* Patient queue: hide table header, show cards */
+  .pq-header{display:none}
+  .pq-row{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto auto;
+    gap:.5rem .75rem;padding:.85rem;
+  }
+  .pq-patient{grid-column:1/-1}
+  .pq-id{font-size:.72rem}
+  .pq-doc{font-size:.72rem}
+
+  /* Topbar: stack on narrow */
+  .dash-topbar-actions{flex-wrap:wrap;gap:.5rem}
+  .dash-topbar-actions .btn-primary,
+  .dash-topbar-actions .btn-ghost{font-size:.8rem;padding:.55rem .85rem}
+
+  /* Modal fits screen */
+  .modal-box{padding:1.25rem;border-radius:16px}
+
+  /* Right-side panel: full width */
+  .hosp-mid-row > div:last-child{display:flex;gap:1rem;flex-direction:column}
+  .reports-panel.analytics-mini{order:-1}
+}
+
+/* ── Small phones ────────────────────────────────────────── */
+@media(max-width:480px){
+  .hosp-stats-row{grid-template-columns:1fr 1fr}
+  .pq-row{grid-template-columns:1fr}
+  .pq-patient{grid-column:1}
+  .dash-topbar{flex-direction:column;align-items:flex-start;gap:.5rem}
+  .dash-topbar-actions{width:100%}
+  .dash-topbar-actions .btn-primary{flex:1;justify-content:center}
+  .consent-req{flex-wrap:wrap}
+  .cr-approve{width:100%;text-align:center;margin-top:.25rem}
+  .am-grid{grid-template-columns:1fr 1fr}
+  .upload-dropzone{padding:1.25rem}
+}

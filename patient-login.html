@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Patient Login — HealthID India</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem;position:relative;overflow:hidden}
+    .bg-orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.25;pointer-events:none}
+    .orb-a{width:500px;height:500px;background:radial-gradient(circle,#00d49a,transparent);top:-150px;right:-100px}
+    .orb-b{width:400px;height:400px;background:radial-gradient(circle,#3b82f6,transparent);bottom:-100px;left:-100px}
+    .login-card{
+      background:var(--bg-card);border:1px solid var(--border);border-radius:24px;
+      padding:2.5rem;width:100%;max-width:420px;position:relative;z-index:2;
+      box-shadow:0 24px 64px rgba(0,0,0,.5);
+    }
+    .login-logo{display:flex;align-items:center;gap:.6rem;margin-bottom:2rem}
+    .login-logo .logo-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#0ea5e9);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+    .login-logo span{font-size:1.3rem;font-weight:800;font-family:'Space Grotesk',sans-serif}
+    h2{font-size:1.6rem;margin-bottom:.4rem}
+    .login-subtitle{color:var(--text-2);font-size:.9rem;margin-bottom:2rem}
+    .form-group{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.1rem}
+    .form-group label{font-size:.8rem;font-weight:600;color:var(--text-2);text-transform:uppercase;letter-spacing:.06em}
+    .form-group input{
+      background:var(--bg-2);border:1px solid var(--border-2);color:var(--text);
+      padding:.75rem 1rem;border-radius:12px;font-size:.95rem;font-family:inherit;
+      transition:border-color .2s;
+    }
+    .form-group input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,154,.08)}
+    .form-group input::placeholder{color:var(--text-3)}
+    .hint{font-size:.75rem;color:var(--text-3);margin-top:.2rem}
+    .btn-login{
+      width:100%;padding:.85rem;background:var(--accent);color:#000;
+      font-weight:800;font-size:1rem;border:none;border-radius:12px;cursor:pointer;
+      font-family:inherit;transition:all .25s;margin-top:.5rem;
+    }
+    .btn-login:hover{background:var(--accent-2);transform:translateY(-1px)}
+    .btn-login:disabled{opacity:.6;cursor:not-allowed;transform:none}
+    .divider{display:flex;align-items:center;gap:.75rem;margin:1.5rem 0;color:var(--text-3);font-size:.82rem}
+    .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+    .alt-link{text-align:center;color:var(--text-2);font-size:.88rem}
+    .alt-link a{color:var(--accent);font-weight:600}
+    .error-msg{
+      background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);
+      color:#ef4444;padding:.7rem 1rem;border-radius:10px;font-size:.85rem;
+      display:none;margin-bottom:1rem;
+    }
+    .error-msg.show{display:block}
+    @media(max-width:480px){.login-card{padding:1.75rem;border-radius:16px}}
+  </style>
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-icon">⚕</div>
+      <span>Health<span class="accent">ID</span></span>
+    </div>
+
+    <h2>Welcome back 👋</h2>
+    <p class="login-subtitle">Sign in to your HealthID patient dashboard.</p>
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label>Your Health ID</label>
+        <input type="text" id="healthId" placeholder="MH-2025-XXXXX" autocomplete="username" required/>
+        <span class="hint">Example: MH-2025-48291</span>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required/>
+      </div>
+      <button type="submit" class="btn-login" id="loginBtn">Sign In →</button>
+    </form>
+
+    <div class="divider">or</div>
+    <div class="alt-link">
+      New here? <a href="register.html">Create Health ID →</a>
+    </div>
+    <div class="alt-link" style="margin-top:.6rem">
+      Hospital? <a href="hospital-login.html">Hospital Login →</a>
+    </div>
+  </div>
+
+  <script>
+    const form    = document.getElementById('loginForm');
+    const errDiv  = document.getElementById('errorMsg');
+    const btn     = document.getElementById('loginBtn');
+
+    function showError(msg) {
+      errDiv.textContent = '⚠️ ' + msg;
+      errDiv.classList.add('show');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errDiv.classList.remove('show');
+      const healthId = document.getElementById('healthId').value.trim().toUpperCase();
+      const password = document.getElementById('password').value;
+
+      if (!healthId || !password) { showError('Please fill in all fields'); return; }
+
+      btn.disabled = true;
+      btn.textContent = 'Signing in…';
+
+      try {
+        const res  = await fetch('/api/auth/patient/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ healthId, password }),
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          // Store in sessionStorage for dashboard
+          sessionStorage.setItem('healthId', data.healthId);
+          sessionStorage.setItem('patientName', data.name);
+          sessionStorage.setItem('bloodGroup', data.bloodGroup || '');
+          sessionStorage.setItem('authToken', data.token);
+          window.location.href = 'patient.html';
+        } else {
+          showError(data.message || 'Login failed');
+          btn.disabled = false;
+          btn.textContent = 'Sign In →';
+        }
+      } catch (err) {
+        showError('Could not reach server. Is the backend running?');
+        btn.disabled = false;
+        btn.textContent = 'Sign In →';
+      }
+    });
+
+    // Enter key support
+    document.getElementById('healthId').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('password').focus();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthID India — Your Lifelong Health Identity</title>
+  <meta name="description" content="Universal Health ID System — One QR code. Every report. Every doctor. Forever secure." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== AWWWARDS PAGE PRELOADER ===== -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-content">
+    <div class="loader-logo">HealthID</div>
+    <div class="loader-bar">
+      <div class="loader-fill"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CUSTOM CURSOR ===== -->
+<div class="custom-cursor" id="customCursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ===== GRADIENT MESH BACKGROUND ===== -->
+<div class="gradient-mesh"></div>
+
+<!-- ===== FLOATING PARTICLES ===== -->
+<div id="particlesContainer"></div>
+
+<!-- ===== SCROLL PROGRESS BAR ===== -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ===== NAV ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">⚕</div>
+      <span>Health<span class="accent">ID</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How it Works</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="hospital.html">For Hospitals</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="patient.html" class="btn-ghost">Sign In</a>
+      <a href="register.html" class="btn-primary">Create Health ID</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-pattern"></div>
+  </div>
+  <div class="container">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Better than Ayushman Bharat — Built for Every Indian
+    </div>
+    <h1 class="hero-title">
+      Your Health Records.<br />
+      <span class="gradient-text">One ID. Forever.</span>
+    </h1>
+    <p class="hero-subtitle">
+      India mein 1.4 billion log apne medical records plastic bags mein rakhte hain.<br />
+      <strong>Health ID</strong> — just like PAN Card is your financial identity, this is your <strong>lifelong health identity</strong>.
+    </p>
+    <div class="hero-actions">
+      <a href="register.html" class="btn-hero-primary">
+        <span>Create Your Health ID — Free</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="hospital.html" class="btn-hero-secondary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Hospital Portal
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">1.4B+</div>
+        <div class="stat-label">Indians to Serve</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">30s</div>
+        <div class="stat-label">Report Sync Time</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Physical Papers Needed</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">AES-256</div>
+        <div class="stat-label">Encryption Standard</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Health ID Card -->
+  <div class="hero-card-showcase">
+    <div class="health-id-card">
+      <div class="card-header">
+        <div class="card-logo">⚕ HealthID India</div>
+        <div class="card-chip"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-avatar">
+          <div class="avatar-icon">👤</div>
+        </div>
+        <div class="card-info">
+          <div class="card-name">Rahul Sharma</div>
+          <div class="card-id">MH-2025-48291</div>
+          <div class="card-dob">DOB: 15 Aug 1990</div>
+          <div class="card-blood">
+            <span class="blood-badge">B+</span>
+            <span class="card-org">No known allergies</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="qr-placeholder" style="padding:0">
+          <img id="heroShowcaseQR" src="" alt="Health ID QR" style="width:100%; height:100%; border-radius:10px; display:none;" />
+          <div class="qr-grid" id="heroQRLoader"></div>
+        </div>
+        <div class="card-footer-info">
+          <div class="emergency-label">🆘 EMERGENCY</div>
+          <div class="emergency-contact">+91 98765 43210</div>
+          <div class="card-valid">Valid Lifetime · Govt. Verified</div>
+        </div>
+      </div>
+      <div class="card-shine"></div>
+    </div>
+    <!-- Floating notifications -->
+    <div class="floating-notif notif-1">
+      <div class="notif-icon">📋</div>
+      <div class="notif-text">
+        <div class="notif-title">Report Uploaded</div>
+        <div class="notif-sub">Apollo Hospital · Just now</div>
+      </div>
+    </div>
+    <div class="floating-notif notif-2">
+      <div class="notif-icon">✅</div>
+      <div class="notif-text">
+        <div class="notif-title">Access Granted</div>
+        <div class="notif-sub">Dr. Mehra · 1 hr limit</div>
+      </div>
+    </div>
+    <div class="floating-notif notif-3">
+      <div class="notif-icon">🔔</div>
+      <div class="notif-text">
+        <div class="notif-title">Medicine Reminder</div>
+        <div class="notif-sub">Metformin 500mg · 8 PM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROBLEM STRIP ===== -->
+<section class="problem-strip">
+  <div class="container">
+    <div class="problem-grid">
+      <div class="problem-item">
+        <div class="problem-icon">🗂️</div>
+        <div class="problem-text">Records lost in plastic bags</div>
+      </div>
+      <div class="problem-arrow">→</div>
+      <div class="problem-item solved">
+        <div class="problem-icon">☁️</div>
+        <div class="problem-text">Secure cloud vault</div>
+      </div>
+      <div class="problem-arrow">|</div>
+      <div class="problem-item">
+        <div class="problem-icon">🩺</div>
+        <div class="problem-text">Doctor doesn't know your history</div>
+      </div>
+      <div class="problem-arrow">→</div>
+      <div class="problem-item solved">
+        <div class="problem-icon">📲</div>
+        <div class="problem-text">Full history via QR scan</div>
+      </div>
+      <div class="problem-arrow">|</div>
+      <div class="problem-item">
+        <div class="problem-icon">🚨</div>
+        <div class="problem-text">Emergency — blood group unknown</div>
+      </div>
+      <div class="problem-arrow">→</div>
+      <div class="problem-item solved">
+        <div class="problem-icon">🆘</div>
+        <div class="problem-text">Offline emergency card</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Patient Portal</div>
+      <h2>Everything you need, in one place</h2>
+      <p>From lab reports to family health management — HealthID is your complete health companion.</p>
+    </div>
+    <div class="features-grid">
+
+      <div class="feature-card card-large">
+        <div class="feature-visual">
+          <div class="dashboard-mini">
+            <div class="mini-header">
+              <div class="mini-greeting">Good Morning, Rahul 👋</div>
+              <div class="mini-date">March 14, 2026</div>
+            </div>
+            <div class="mini-health-score">
+              <div class="score-ring">
+                <svg viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(0,212,154,0.15)" stroke-width="8"/>
+                  <circle cx="40" cy="40" r="34" fill="none" stroke="#00d49a" stroke-width="8" stroke-dasharray="175 38" stroke-linecap="round" stroke-dashoffset="44"/>
+                </svg>
+                <div class="score-num">82</div>
+              </div>
+              <div class="score-info">
+                <div class="score-label">Health Score</div>
+                <div class="score-trend">↑ 3pts this month</div>
+              </div>
+            </div>
+            <div class="mini-vitals">
+              <div class="vital-chip">💓 120/80</div>
+              <div class="vital-chip">🩸 98 mg/dL</div>
+              <div class="vital-chip">⚖️ 72 kg</div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <div class="feature-tag">Smart Dashboard</div>
+          <h3>Real-time health overview</h3>
+          <p>AI-powered health score, vitals tracking, upcoming appointments, and recent reports — all at a glance.</p>
+          <ul class="feature-list">
+            <li>✓ Personalized health score with trends</li>
+            <li>✓ BP, sugar, weight graphs over time</li>
+            <li>✓ Wearable device sync (Fitbit, Apple Watch)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrap" style="background: linear-gradient(135deg,#7c3aed,#a855f7)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>All Reports in One Place</h3>
+        <p>Lab reports, X-rays, prescriptions, vaccines — sorted by date, type, and hospital. Download or share instantly.</p>
+        <div class="feature-tags-row">
+          <span class="ftag">Lab Reports</span>
+          <span class="ftag">Radiology</span>
+          <span class="ftag">Prescriptions</span>
+          <span class="ftag">Vaccines</span>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrap" style="background: linear-gradient(135deg,#059669,#10b981)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Family Health Accounts</h3>
+        <p>Manage your entire family under one login. Parents, spouse, children — one dashboard, full control.</p>
+        <div class="feature-tags-row">
+          <span class="ftag">Spouse</span>
+          <span class="ftag">Children</span>
+          <span class="ftag">Parents</span>
+          <span class="ftag">5 Members</span>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrap" style="background: linear-gradient(135deg,#dc2626,#f87171)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3>Emergency Offline Card</h3>
+        <p>Even without internet, your blood group, allergies, and emergency contact are always accessible — life-saving feature.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrap" style="background: linear-gradient(135deg,#0284c7,#38bdf8)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+        </div>
+        <h3>Consent & Privacy Control</h3>
+        <p>You decide who sees what and for how long. Set time-limited access — 1 hour, 1 day, or permanent. Full audit trail.</p>
+      </div>
+
+      <div class="feature-card card-highlight">
+        <div class="qr-feature-demo">
+          <div class="qr-big">
+            <div class="qr-inner-grid"></div>
+            <div class="qr-scan-line"></div>
+          </div>
+          <div class="qr-label">Your Health ID QR</div>
+          <div class="qr-sub">MH-2025-48291</div>
+        </div>
+        <h3>Instant QR Access</h3>
+        <p>Show your QR to any doctor, anywhere in India. They request access → you approve via OTP → they see your history. Zero friction.</p>
+        <a href="register.html" class="btn-primary" style="margin-top:1rem;display:inline-flex">Get Your QR →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-section" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Simple & Secure</div>
+      <h2>How HealthID Works</h2>
+      <p>Three simple flows that cover every health scenario you'll ever face.</p>
+    </div>
+
+    <div class="flows-tabs">
+      <button class="flow-tab active" data-flow="register">Patient Registration</button>
+      <button class="flow-tab" data-flow="upload">Hospital Upload</button>
+      <button class="flow-tab" data-flow="access">Doctor Access</button>
+    </div>
+
+    <div class="flow-content" id="flow-register">
+      <div class="steps-container">
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h4>Open App / Website</h4>
+            <p>Click "Create Health ID" — takes 2 minutes, fully digital, no paperwork.</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h4>Enter Details</h4>
+            <p>Name, DOB, mobile number, Aadhaar number — basic KYC information.</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h4>OTP Verification</h4>
+            <p>OTP sent to Aadhaar-linked mobile → verify identity in seconds.</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h4>Health ID Generated</h4>
+            <p>Unique ID (MH-2025-XXXXX) + QR Code + printable ID card — instantly!</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-num">05</div>
+          <div class="step-body">
+            <h4>Portal Ready</h4>
+            <p>Your health vault is live. Hospitals can now sync reports directly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-content hidden" id="flow-upload">
+      <div class="steps-container">
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <div class="step-body"><h4>Lab Tech Opens Portal</h4><p>Test complete → Hospital portal → "Upload Report" clicked.</p></div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <div class="step-body"><h4>Enter Patient Health ID</h4><p>Type Health ID or scan QR from patient's phone/card.</p></div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <div class="step-body"><h4>Patient Consent OTP</h4><p>"XYZ Hospital wants to add a report" — patient approves via OTP.</p></div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-num">04</div>
+          <div class="step-body"><h4>Upload PDF / Image</h4><p>Hospital uploads, selects report type, tags doctor name.</p></div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-num">05</div>
+          <div class="step-body"><h4>Patient Notified in 30s</h4><p>Push notification → report visible in patient portal. Done.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-content hidden" id="flow-access">
+      <div class="steps-container">
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <div class="step-body"><h4>Patient Visits New Doctor</h4><p>Shows QR code from HealthID app on their phone.</p></div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <div class="step-body"><h4>Doctor Scans QR</h4><p>Hospital system scans patient's QR — access request generated.</p></div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <div class="step-body"><h4>Patient Approves via OTP</h4><p>"Dr. Sharma wants to view records" — set time limit: 1hr / 1day / permanent.</p></div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-num">04</div>
+          <div class="step-body"><h4>Full History Visible</h4><p>Doctor sees ALL past reports, medications, allergies, surgeries from any hospital.</p></div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item">
+          <div class="step-num">05</div>
+          <div class="step-body"><h4>Doctor Adds Notes + Prescription</h4><p>Digital prescription → auto-syncs to patient portal. Everything tracked.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECURITY SECTION ===== -->₹
+<section class="security-section" id="security">
+  <div class="container">
+    <div class="security-inner">
+      <div class="security-content">
+        <div class="section-tag">Bank-Grade Security</div>
+        <h2>Your health data is sacred.<br/>We protect it like a fortress.</h2>
+        <p>Every piece of data encrypted, every access logged, every consent tracked. You are always in control.</p>
+        <div class="security-badges">
+          <div class="sec-badge">
+            <div class="sec-icon">🔐</div>
+            <div class="sec-label">AES-256 Encryption</div>
+            <div class="sec-sub">End-to-end encrypted</div>
+          </div>
+          <div class="sec-badge">
+            <div class="sec-icon">🛡️</div>
+            <div class="sec-label">Zero-Knowledge Store</div>
+            <div class="sec-sub">Even we can't read it</div>
+          </div>
+          <div class="sec-badge">
+            <div class="sec-icon">📋</div>
+            <div class="sec-label">Full Audit Trail</div>
+            <div class="sec-sub">Every access logged</div>
+          </div>
+          <div class="sec-badge">
+            <div class="sec-icon">🆔</div>
+            <div class="sec-label">Aadhaar-Linked</div>
+            <div class="sec-sub">Government verified</div>
+          </div>
+        </div>
+        <div class="compliance-row">
+          <span class="comp-badge">ABDM Compliant</span>
+          <span class="comp-badge">DPDP Act 2023</span>
+          <span class="comp-badge">FHIR Standard</span>
+          <span class="comp-badge">ISO 27001</span>
+        </div>
+      </div>
+      <div class="security-visual">
+        <div class="security-shield">
+          <div class="shield-outer">
+            <div class="shield-inner">
+              <div class="shield-icon">🛡️</div>
+              <div class="shield-pulse ring-1"></div>
+              <div class="shield-pulse ring-2"></div>
+              <div class="shield-pulse ring-3"></div>
+            </div>
+          </div>
+          <div class="sec-orbit sec-orbit-1">
+            <div class="sec-dot">🔒</div>
+          </div>
+          <div class="sec-orbit sec-orbit-2">
+            <div class="sec-dot">🔑</div>
+          </div>
+          <div class="sec-orbit sec-orbit-3">
+            <div class="sec-dot">🛡️</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPARISON SECTION ===== -->
+<section class="compare-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Why HealthID?</div>
+      <h2>Better than Ayushman Bharat — Here's Why</h2>
+    </div>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th class="col-ayushman">Ayushman Bharat ABHA</th>
+            <th class="col-healthid">HealthID India ⚕</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Who can use it</td>
+            <td>BPL families only (limited)</td>
+            <td class="col-healthid good">Every Indian — Free</td>
+          </tr>
+          <tr>
+            <td>Record Sync Speed</td>
+            <td>Minutes to hours</td>
+            <td class="col-healthid good">Under 30 seconds ⚡</td>
+          </tr>
+          <tr>
+            <td>Consent Control</td>
+            <td>Basic / limited</td>
+            <td class="col-healthid good">Time-limited + OTP + Revoke</td>
+          </tr>
+          <tr>
+            <td>Emergency Offline Card</td>
+            <td>❌ Not available</td>
+            <td class="col-healthid good">✅ Works without internet</td>
+          </tr>
+          <tr>
+            <td>Family Accounts</td>
+            <td>❌ Not available</td>
+            <td class="col-healthid good">✅ Up to 5 family members</td>
+          </tr>
+          <tr>
+            <td>AI Health Score</td>
+            <td>❌ Not available</td>
+            <td class="col-healthid good">✅ Personalized insights</td>
+          </tr>
+          <tr>
+            <td>Insurance Integration</td>
+            <td>Govt schemes only</td>
+            <td class="col-healthid good">All insurers + auto-claim</td>
+          </tr>
+          <tr>
+            <td>Hospital Portal</td>
+            <td>Limited functionality</td>
+            <td class="col-healthid good">Full analytics + EMR integration</td>
+          </tr>
+          <tr>
+            <td>Language Support</td>
+            <td>Hindi / English</td>
+            <td class="col-healthid good">Marathi, Hindi, English + more</td>
+          </tr>
+          <tr>
+            <td>Wearable Sync</td>
+            <td>❌ Not available</td>
+            <td class="col-healthid good">✅ Fitbit, Apple Watch, Galaxy</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Pricing</div>
+      <h2>Start free. Scale as you grow.</h2>
+      <p>Patient registration is always free. Premium plans unlock powerful features.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <div class="plan-name">Free</div>
+          <div class="plan-price"><span class="price-sym">₹</span>0<span class="price-per">/month</span></div>
+          <div class="plan-desc">For every Indian — always free</div>
+        </div>
+        <ul class="plan-features">
+          <li>✓ Health ID + QR Code</li>
+          <li>✓ Up to 50 report storage</li>
+          <li>✓ Basic dashboard</li>
+          <li>✓ Emergency offline card</li>
+          <li>✓ OTP consent system</li>
+          <li class="dim">✗ Family accounts</li>
+          <li class="dim">✗ AI insights</li>
+        </ul>
+        <a href="register.html" class="btn-plan-outline">Create Free ID</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-popular">Most Popular</div>
+        <div class="pricing-header">
+          <div class="plan-name">Premium</div>
+          <div class="plan-price"><span class="price-sym">₹</span>99<span class="price-per">/month</span></div>
+          <div class="plan-desc">For health-conscious individuals</div>
+        </div>
+        <ul class="plan-features">
+          <li>✓ Everything in Free</li>
+          <li>✓ Unlimited report storage</li>
+          <li>✓ AI health insights</li>
+          <li>✓ 5 family members</li>
+          <li>✓ Wearable device sync</li>
+          <li>✓ Insurance integration</li>
+          <li>✓ WhatsApp report sharing</li>
+        </ul>
+        <a href="register.html" class="btn-plan-primary">Start Premium</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <div class="plan-name">Clinic / Hospital</div>
+          <div class="plan-price"><span class="price-sym">₹</span>2K<span class="price-per">/month</span></div>
+          <div class="plan-desc">For small clinics &amp; hospitals</div>
+        </div>
+        <ul class="plan-features">
+          <li>✓ Full hospital portal</li>
+          <li>✓ Patient management</li>
+          <li>✓ API access</li>
+          <li>✓ Role-based logins</li>
+          <li>✓ Analytics dashboard</li>
+          <li>✓ Bulk report upload</li>
+          <li>✓ EMR integration</li>
+        </ul>
+        <a href="hospital.html" class="btn-plan-outline">Get Hospital Access</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-orb"></div>
+      <div class="section-tag" style="color:#fff;border-color:rgba(255,255,255,0.3)">Get Started Today</div>
+      <h2>Your health identity awaits.</h2>
+      <p>Join thousands of Indians who've already secured their health future. Register in 2 minutes — free forever.</p>
+      <div class="cta-actions">
+        <a href="register.html" class="btn-cta-primary">Create Your Health ID — Free</a>
+        <a href="hospital.html" class="btn-cta-secondary">I'm a Hospital / Doctor →</a>
+      </div>
+      <div class="cta-trust">
+        <span>🔒 Aadhaar Verified</span>
+        <span>·</span>
+        <span>🇮🇳 Made in India</span>
+        <span>·</span>
+        <span>🛡️ ABDM Compliant</span>
+        <span>·</span>
+        <span>📋 Patent Pending</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST MARQUEE ===== -->
+<section class="trust-marquee">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">🔒 AES-256 Encryption</span>
+    <span class="marquee-item">🛡️ Zero-Knowledge Store</span>
+    <span class="marquee-item">📋 Full Audit Trail</span>
+    <span class="marquee-item">🆔 Aadhaar Verified</span>
+    <span class="marquee-item">🇮🇳 Made in India</span>
+    <span class="marquee-item">📱 ABDM Compliant</span>
+    <span class="marquee-item">⚕ FHIR Standard</span>
+    <span class="marquee-item">🏥 ISO 27001</span>
+    <span class="marquee-item">💳 DPDP Act 2023</span>
+    <span class="marquee-item">🔐 Patent Pending</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item">🔒 AES-256 Encryption</span>
+    <span class="marquee-item">🛡️ Zero-Knowledge Store</span>
+    <span class="marquee-item">📋 Full Audit Trail</span>
+    <span class="marquee-item">🆔 Aadhaar Verified</span>
+    <span class="marquee-item">🇮🇳 Made in India</span>
+    <span class="marquee-item">📱 ABDM Compliant</span>
+    <span class="marquee-item">⚕ FHIR Standard</span>
+    <span class="marquee-item">🏥 ISO 27001</span>
+    <span class="marquee-item">💳 DPDP Act 2023</span>
+    <span class="marquee-item">🔐 Patent Pending</span>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:1rem">
+          <div class="logo-icon">⚕</div>
+          <span style="font-size:1.3rem;font-weight:700">Health<span class="accent">ID</span></span>
+        </div>
+        <p>India's Universal Health Identity System. One ID. Every record. Lifelong security.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">𝕏</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">@</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Patient</h4>
+        <a href="register.html">Create Health ID</a>
+        <a href="patient.html">Dashboard</a>
+        <a href="#">My Reports</a>
+        <a href="#">Emergency Card</a>
+        <a href="#">Family Accounts</a>
+      </div>
+      <div class="footer-col">
+        <h4>Hospital</h4>
+        <a href="hospital.html">Hospital Portal</a>
+        <a href="#">API Docs</a>
+        <a href="#">Upload Reports</a>
+        <a href="#">Analytics</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal & Info</h4>
+        <a href="legal.html#privacy">Privacy Policy</a>
+        <a href="legal.html#terms">Terms of Service</a>
+        <a href="legal.html#abdm">ABDM Compliance</a>
+        <a href="legal.html#patent">Patent Info</a>
+        <a href="mailto:contact@healthid.in">Contact Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 HealthID India · Patent Pending · ABDM Compliant · Made in 🇮🇳 India</p>
+      <p style="opacity:0.4;font-size:0.75rem;margin-top:0.25rem">Confidential — Hackathon / Startup Blueprint</p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

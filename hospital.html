@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Hospital Portal — HealthID India</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="hospital.css"/>
+</head>
+<body class="dashboard-body">
+
+<!-- Mobile Topbar -->
+<div class="mob-topbar">
+  <div class="mob-logo">🏥 Apollo <span class="accent">Portal</span></div>
+  <button class="mob-hamburger" id="mobHamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<!-- Mobile sidebar overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Mobile sidebar drawer -->
+<aside class="sidebar-drawer" id="sidebarDrawer">
+  <div style="padding:1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.6rem;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:.6rem;font-size:1rem;font-weight:800;font-family:'Space Grotesk',sans-serif">
+      <div class="logo-icon" style="background:linear-gradient(135deg,#3b82f6,#8b5cf6)">🏥</div>Apollo Hospital
+    </div>
+    <button onclick="closeMobileNav()" style="background:none;border:none;color:var(--text-2);font-size:1.2rem;cursor:pointer">✕</button>
+  </div>
+  <nav style="flex:1;padding:1rem .75rem;display:flex;flex-direction:column;gap:.15rem">
+    <a href="hospital.html" class="snav-item active"><span class="snav-icon">🏠</span><span>Dashboard</span></a>
+    <a href="#" class="snav-item" onclick="closeMobileNav();document.getElementById('searchModal').classList.add('open')"><span class="snav-icon">🔍</span><span>Search Patient</span></a>
+    <a href="#" class="snav-item" onclick="closeMobileNav();document.getElementById('uploadModal').classList.add('open')"><span class="snav-icon">📤</span><span>Upload Report</span></a>
+    <a href="parse.html" class="snav-item"><span class="snav-icon">🤖</span><span>AI Parser</span></a>
+    <div class="snav-divider"></div>
+    <a href="#" class="snav-item"><span class="snav-icon">📊</span><span>Analytics</span></a>
+    <a href="#" class="snav-item"><span class="snav-icon">⚙️</span><span>Settings</span></a>
+  </nav>
+  <div style="padding:1rem 1.25rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:.75rem">
+    <div class="su-avatar" style="background:linear-gradient(135deg,#3b82f6,#8b5cf6)">DR</div>
+    <div><div class="su-name">Dr. Rajesh Mehra</div><div class="su-id" style="color:var(--blue)">Admin · Cardiology</div></div>
+    <a href="index.html" class="su-logout" style="margin-left:auto">→</a>
+  </div>
+</aside>
+
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🏥</div>
+    <div>
+      <div style="font-size:.95rem;font-weight:800">Apollo Hospital</div>
+      <div style="font-size:.65rem;color:var(--accent)">Health<span>ID</span> Partner</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="hospital.html" class="snav-item active"><span class="snav-icon">🏠</span><span>Dashboard</span></a>
+    <a href="#" class="snav-item"><span class="snav-icon">🔍</span><span>Search Patient</span></a>
+    <a href="#" class="snav-item"><span class="snav-icon">📤</span><span>Upload Report</span></a>
+    <a href="parse.html" class="snav-item"><span class="snav-icon">🤖</span><span>AI Report Parser</span></a>
+    <a href="#" class="snav-item"><span class="snav-icon">📝</span><span>Write Prescription</span></a>
+    <a href="#" class="snav-item"><span class="snav-icon">📋</span><span>Patient List</span></a>
+    <div class="snav-divider"></div>
+    <a href="#" class="snav-item"><span class="snav-icon">📊</span><span>Analytics</span></a>
+    <a href="#" class="snav-item"><span class="snav-icon">💳</span><span>Billing</span></a>
+    <a href="#" class="snav-item"><span class="snav-icon">👥</span><span>Doctors</span></a>
+    <a href="#" class="snav-item"><span class="snav-icon">⚙️</span><span>Settings</span></a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="su-avatar" style="background:linear-gradient(135deg,#3b82f6,#8b5cf6)">DR</div>
+    <div class="su-info">
+      <div class="su-name">Dr. Rajesh Mehra</div>
+      <div class="su-id">Admin · Cardiology</div>
+    </div>
+    <a href="index.html" class="su-logout">→</a>
+  </div>
+</aside>
+
+<main class="dash-main">
+  <div class="dash-topbar">
+    <div>
+      <div class="dash-greeting">Hospital Command Center 🏥</div>
+      <div class="dash-date">Friday, 14 March 2026 · Apollo Hospital, Mumbai</div>
+    </div>
+    <div class="dash-topbar-actions">
+      <button class="btn-primary" onclick="document.getElementById('uploadModal').classList.add('open')">+ Upload Report</button>
+      <button class="btn-ghost" onclick="document.getElementById('searchModal').classList.add('open')">🔍 Search Patient</button>
+    </div>
+  </div>
+
+  <!-- Hospital Stats -->
+  <div class="hosp-stats-row">
+    <div class="hstat-card">
+      <div class="hstat-icon" style="background:rgba(0,212,154,.1);color:var(--accent)">👥</div>
+      <div class="hstat-num">48</div>
+      <div class="hstat-label">Today's OPD</div>
+    </div>
+    <div class="hstat-card">
+      <div class="hstat-icon" style="background:rgba(59,130,246,.1);color:var(--blue)">🛏️</div>
+      <div class="hstat-num">124</div>
+      <div class="hstat-label">Admitted Patients</div>
+    </div>
+    <div class="hstat-card">
+      <div class="hstat-icon" style="background:rgba(245,158,11,.1);color:#f59e0b">📋</div>
+      <div class="hstat-num">12</div>
+      <div class="hstat-label">Pending Reports</div>
+    </div>
+    <div class="hstat-card">
+      <div class="hstat-icon" style="background:rgba(139,92,246,.1);color:var(--purple)">📤</div>
+      <div class="hstat-num">289</div>
+      <div class="hstat-label">Reports This Month</div>
+    </div>
+    <div class="hstat-card">
+      <div class="hstat-icon" style="background:rgba(239,68,68,.1);color:var(--red)">🔐</div>
+      <div class="hstat-num">31</div>
+      <div class="hstat-label">Active Consents</div>
+    </div>
+  </div>
+
+  <!-- Patient List + Search -->
+  <div class="hosp-mid-row">
+    <div class="reports-panel">
+      <div class="panel-header">
+        <h3>Today's Patient Queue</h3>
+        <span style="font-size:.8rem;color:var(--text-3)">OPD · 14 Mar 2026</span>
+      </div>
+      <div class="patient-queue">
+        <div class="pq-header">
+          <span>Patient</span><span>Health ID</span><span>Doctor</span><span>Status</span><span>Action</span>
+        </div>
+        <div class="pq-row">
+          <div class="pq-patient"><div class="pq-av">RS</div><div><div class="pq-name">Rahul Sharma</div><div class="pq-age">35M · B+</div></div></div>
+          <div class="pq-id">MH-2025-48291</div>
+          <div class="pq-doc">Dr. Mehra</div>
+          <div><span class="pq-status consulting">In Consult</span></div>
+          <div><button class="pq-btn" onclick="viewPatient()">View</button></div>
+        </div>
+        <div class="pq-row">
+          <div class="pq-patient"><div class="pq-av" style="background:linear-gradient(135deg,#8b5cf6,#a855f7)">PM</div><div><div class="pq-name">Priya Malhotra</div><div class="pq-age">28F · A+</div></div></div>
+          <div class="pq-id">MH-2025-19034</div>
+          <div class="pq-doc">Dr. Shah</div>
+          <div><span class="pq-status waiting">Waiting</span></div>
+          <div><button class="pq-btn" onclick="viewPatient()">View</button></div>
+        </div>
+        <div class="pq-row">
+          <div class="pq-patient"><div class="pq-av" style="background:linear-gradient(135deg,#059669,#10b981)">AK</div><div><div class="pq-name">Arjun Kumar</div><div class="pq-age">52M · O+</div></div></div>
+          <div class="pq-id">MH-2024-77201</div>
+          <div class="pq-doc">Dr. Mehra</div>
+          <div><span class="pq-status done">Done</span></div>
+          <div><button class="pq-btn" onclick="viewPatient()">View</button></div>
+        </div>
+        <div class="pq-row">
+          <div class="pq-patient"><div class="pq-av" style="background:linear-gradient(135deg,#dc2626,#f87171)">SG</div><div><div class="pq-name">Sunita Gupta</div><div class="pq-age">44F · AB-</div></div></div>
+          <div class="pq-id">MH-2025-33891</div>
+          <div class="pq-doc">Dr. Patel</div>
+          <div><span class="pq-status waiting">Waiting</span></div>
+          <div><button class="pq-btn" onclick="viewPatient()">View</button></div>
+        </div>
+        <div class="pq-row">
+          <div class="pq-patient"><div class="pq-av" style="background:linear-gradient(135deg,#0284c7,#38bdf8)">VJ</div><div><div class="pq-name">Vijay Joshi</div><div class="pq-age">67M · B-</div></div></div>
+          <div class="pq-id">MH-2023-52149</div>
+          <div class="pq-doc">Dr. Shah</div>
+          <div><span class="pq-status pending">Pending</span></div>
+          <div><button class="pq-btn" onclick="viewPatient()">View</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Consent Requests & Analytics -->
+    <div style="display:flex;flex-direction:column;gap:1.25rem">
+      <div class="reports-panel">
+        <div class="panel-header">
+          <h3>Consent Requests</h3>
+          <span class="notif-count" style="position:static;width:auto;padding:.1rem .5rem;border-radius:5px">3 New</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.6rem">
+          <div class="consent-req">
+            <div class="cr-icon">🔔</div>
+            <div style="flex:1">
+              <div class="cr-name">Rahul Sharma</div>
+              <div class="cr-sub">Requested by Dr. Mehra · Full history</div>
+            </div>
+            <button class="cr-approve" id="consentBtn1" onclick="approveConsent('consentBtn1')">Approve</button>
+          </div>
+          <div class="consent-req">
+            <div class="cr-icon">🔔</div>
+            <div style="flex:1">
+              <div class="cr-name">Priya Malhotra</div>
+              <div class="cr-sub">Report upload · Lab results</div>
+            </div>
+            <button class="cr-approve" id="consentBtn2" onclick="approveConsent('consentBtn2')">Approve</button>
+          </div>
+          <div class="consent-req">
+            <div class="cr-icon">🔔</div>
+            <div style="flex:1">
+              <div class="cr-name">Arjun Kumar</div>
+              <div class="cr-sub">Prescription write · Dr. Mehra</div>
+            </div>
+            <button class="cr-approve" id="consentBtn3" onclick="approveConsent('consentBtn3')">Approve</button>
+          </div>
+        </div>
+      </div>
+      <div class="reports-panel analytics-mini">
+        <div class="panel-header"><h3>This Month</h3></div>
+        <div class="am-grid">
+          <div class="am-item"><div class="am-num">289</div><div class="am-label">Reports uploaded</div></div>
+          <div class="am-item"><div class="am-num">1.2K</div><div class="am-label">Patients served</div></div>
+          <div class="am-item"><div class="am-num">98%</div><div class="am-label">Consent approval</div></div>
+          <div class="am-item"><div class="am-num">18s</div><div class="am-label">Avg sync time</div></div>
+        </div>
+        <div class="mini-bar-chart">
+          <div class="mbc-bar" style="height:60%"><div class="mbc-day">W1</div></div>
+          <div class="mbc-bar" style="height:80%"><div class="mbc-day">W2</div></div>
+          <div class="mbc-bar" style="height:45%"><div class="mbc-day">W3</div></div>
+          <div class="mbc-bar" style="height:90%"><div class="mbc-day">W4</div></div>
+        </div>
+        <div style="font-size:.7rem;color:var(--text-3)">Weekly report uploads</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Upload Report Modal -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal-box" style="max-width:480px">
+    <button class="modal-close" onclick="document.getElementById('uploadModal').classList.remove('open')">✕</button>
+    <h3 style="margin-bottom:.25rem">Upload Patient Report</h3>
+    <p style="color:var(--text-2);font-size:.82rem;margin-bottom:1.5rem">Patient consent OTP will be sent automatically.</p>
+    <div class="upload-form">
+      <div class="uf-group">
+        <label>Patient Health ID</label>
+        <input type="text" placeholder="MH-2025-XXXXX" id="uploadHID"/>
+      </div>
+      <div class="uf-group">
+        <label>Report Type</label>
+        <select id="reportType">
+          <option>Lab Report</option>
+          <option>X-Ray / Radiology</option>
+          <option>Prescription</option>
+          <option>Vaccine Record</option>
+          <option>Surgery Notes</option>
+          <option>Discharge Summary</option>
+        </select>
+      </div>
+      <div class="uf-group">
+        <label>Doctor Name</label>
+        <input type="text" placeholder="Dr. Full Name" value="Dr. Rajesh Mehra"/>
+      </div>
+      <div class="upload-dropzone" id="dropzone">
+        <div class="dz-icon">📄</div>
+        <div class="dz-text">Drop PDF or image here</div>
+        <div class="dz-sub">or click to browse</div>
+        <input type="file" style="position:absolute;inset:0;opacity:0;cursor:pointer" accept=".pdf,.jpg,.png"/>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:.5rem" onclick="sendOTP(this)">Send Consent OTP to Patient</button>
+      <div class="otp-section" id="otpSection">
+        <p style="font-size:.8rem;color:var(--accent);text-align:center;margin:.5rem 0">OTP sent to patient's Aadhaar-linked mobile ✓</p>
+        <div class="uf-group"><label>Enter Patient OTP</label><input type="text" placeholder="6-digit OTP" maxlength="6"/></div>
+        <button class="btn-primary" style="width:100%;justify-content:center" onclick="uploadReport()">Upload Report</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Search Patient Modal -->
+<div class="modal-overlay" id="searchModal">
+  <div class="modal-box" style="max-width:480px">
+    <button class="modal-close" onclick="document.getElementById('searchModal').classList.remove('open')">✕</button>
+    <h3 style="margin-bottom:1rem">Search Patient</h3>
+    <div class="uf-group" style="margin-bottom:.75rem">
+      <label>Health ID or Name</label>
+      <input type="text" placeholder="MH-2025-XXXXX or patient name" id="searchInput"/>
+    </div>
+    <div style="text-align:center;margin:.75rem 0;color:var(--text-3);font-size:.8rem">or</div>
+    <button class="btn-ghost" style="width:100%;justify-content:center">📷 Scan Patient QR Code</button>
+    <button class="btn-primary" style="width:100%;justify-content:center;margin-top:.75rem" onclick="doSearch()">Search Patient</button>
+    <div id="searchResult" style="display:none;margin-top:1.25rem;background:var(--bg-2);border:1px solid var(--accent);border-radius:12px;padding:1rem">
+      <div style="display:flex;gap:.75rem;align-items:center">
+        <div class="pq-av" style="flex-shrink:0">RS</div>
+        <div>
+          <div style="font-weight:700">Rahul Sharma</div>
+          <div style="font-size:.75rem;color:var(--accent)">MH-2025-48291</div>
+          <div style="font-size:.72rem;color:var(--text-2)">35M · B+ · Type 2 Diabetes, Hypertension</div>
+        </div>
+        <a href="patient.html" class="btn-primary" style="margin-left:auto;font-size:.8rem;padding:.5rem .9rem">View →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Bottom Nav -->
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+  <a href="hospital.html" class="mbn-item active"><span class="mbn-icon">🏠</span>Home</a>
+  <a href="#" class="mbn-item" onclick="document.getElementById('searchModal').classList.add('open')"><span class="mbn-icon">🔍</span>Search</a>
+  <a href="#" class="mbn-item" onclick="document.getElementById('uploadModal').classList.add('open')"><span class="mbn-icon">📤</span>Upload</a>
+  <a href="parse.html" class="mbn-item"><span class="mbn-icon">🤖</span>AI Parse</a>
+  <a href="index.html" class="mbn-item"><span class="mbn-icon">🚪</span>Exit</a>
+</nav>
+
+<script src="app.js"></script>
+<script>
+  const mobHam = document.getElementById('mobHamburger');
+  const overlay = document.getElementById('sidebarOverlay');
+  const drawer  = document.getElementById('sidebarDrawer');
+  function openMobileNav()  { drawer.classList.add('open'); overlay.classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeMobileNav() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.style.overflow=''; }
+  if (mobHam) mobHam.addEventListener('click', openMobileNav);
+  if (overlay) overlay.addEventListener('click', closeMobileNav);
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Admin Dashboard — HealthID India</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body{min-height:100vh;background:var(--bg);font-family:var(--font)}
+    /* Topbar */
+    .admin-topbar{
+      background:var(--bg-2);border-bottom:1px solid var(--border);
+      padding:.85rem 1.5rem;display:flex;align-items:center;justify-content:space-between;
+      position:sticky;top:0;z-index:100;
+    }
+    .admin-logo{display:flex;align-items:center;gap:.6rem;font-size:1.1rem;font-weight:800;font-family:'Space Grotesk',sans-serif}
+    .admin-badge{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#ef4444;padding:.2rem .6rem;border-radius:6px;font-size:.72rem;font-weight:800;letter-spacing:.05em}
+    .admin-main{max-width:1100px;margin:0 auto;padding:2rem 1.5rem;display:flex;flex-direction:column;gap:2rem}
+    /* Stats */
+    .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+    .stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.25rem;text-align:center;transition:all .2s}
+    .stat-card:hover{border-color:var(--border-2);transform:translateY(-2px)}
+    .stat-icon{font-size:1.5rem;margin-bottom:.5rem}
+    .stat-num{font-size:2rem;font-weight:900;font-family:'Space Grotesk',sans-serif;color:var(--accent);margin-bottom:.2rem}
+    .stat-lbl{font-size:.75rem;color:var(--text-3);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+    /* Panel */
+    .panel{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.5rem}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem}
+    .panel-head h3{font-size:1rem;font-family:'Space Grotesk',sans-serif}
+    .search-input{
+      background:var(--bg-2);border:1px solid var(--border-2);color:var(--text);
+      padding:.5rem .9rem;border-radius:10px;font-size:.85rem;font-family:inherit;
+      width:220px;
+    }
+    .search-input:focus{outline:none;border-color:var(--accent)}
+    /* Table */
+    .data-table{width:100%;border-collapse:collapse;font-size:.85rem}
+    .data-table th{text-align:left;padding:.6rem .75rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);border-bottom:1px solid var(--border);font-weight:700}
+    .data-table td{padding:.7rem .75rem;border-bottom:1px solid var(--border);color:var(--text-2)}
+    .data-table tr:last-child td{border-bottom:none}
+    .data-table tr:hover td{background:rgba(255,255,255,.02)}
+    .badge{padding:.2rem .55rem;border-radius:5px;font-size:.7rem;font-weight:800}
+    .badge-green{background:rgba(0,212,154,.1);color:var(--accent)}
+    .badge-grey{background:rgba(100,116,139,.1);color:var(--text-3)}
+    .badge-blue{background:rgba(59,130,246,.1);color:#3b82f6}
+    /* Loading */
+    .loading{text-align:center;color:var(--text-3);padding:2rem;font-size:.9rem}
+    /* Key input */
+    .key-gate{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+    .key-input{background:var(--bg-2);border:1px solid var(--border-2);color:var(--text);padding:.5rem .9rem;border-radius:10px;font-size:.85rem;font-family:inherit;width:220px}
+    .key-input:focus{outline:none;border-color:var(--accent)}
+    .btn-sm{padding:.45rem 1rem;border-radius:8px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;border:none;background:var(--accent);color:#000}
+    .add-hospital-form{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:.75rem;align-items:end}
+    .fg{display:flex;flex-direction:column;gap:.3rem}
+    .fg label{font-size:.72rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em}
+    .fg input{background:var(--bg-2);border:1px solid var(--border-2);color:var(--text);padding:.55rem .8rem;border-radius:9px;font-size:.85rem;font-family:inherit}
+    .fg input:focus{outline:none;border-color:var(--accent)}
+    @media(max-width:900px){.stats-grid{grid-template-columns:repeat(3,1fr)}.add-hospital-form{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.stats-grid{grid-template-columns:1fr 1fr}.admin-main{padding:1rem}}
+  </style>
+</head>
+<body>
+
+<nav class="admin-topbar">
+  <div class="admin-logo">
+    <div class="logo-icon">⚕</div>
+    Health<span class="accent">ID</span>&nbsp;
+    <span class="admin-badge">ADMIN</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:.75rem">
+    <div class="key-gate">
+      <input class="key-input" type="password" id="adminKey" placeholder="Admin key…" value="healthid_admin_2026"/>
+      <button class="btn-sm" onclick="loadAll()">Load Data</button>
+    </div>
+    <a href="index.html" class="btn-ghost" style="font-size:.82rem">← Back</a>
+  </div>
+</nav>
+
+<main class="admin-main">
+
+  <!-- Stats -->
+  <div class="stats-grid" id="statsGrid">
+    <div class="stat-card"><div class="stat-icon">👤</div><div class="stat-num" id="sPatients">—</div><div class="stat-lbl">Patients</div></div>
+    <div class="stat-card"><div class="stat-icon">🏥</div><div class="stat-num" id="sHospitals">—</div><div class="stat-lbl">Hospitals</div></div>
+    <div class="stat-card"><div class="stat-icon">📋</div><div class="stat-num" id="sReports">—</div><div class="stat-lbl">Reports</div></div>
+    <div class="stat-card"><div class="stat-icon">🔐</div><div class="stat-num" id="sConsents">—</div><div class="stat-lbl">Active Consents</div></div>
+    <div class="stat-card"><div class="stat-icon">💓</div><div class="stat-num" id="sVitals">—</div><div class="stat-lbl">Vitals Logged</div></div>
+  </div>
+
+  <!-- Patients -->
+  <div class="panel">
+    <div class="panel-head">
+      <h3>👤 Registered Patients</h3>
+      <input class="search-input" id="patientSearch" placeholder="Search by name or Health ID…" oninput="searchPatients()"/>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="data-table">
+        <thead><tr>
+          <th>Health ID</th><th>Name</th><th>Mobile</th><th>Blood</th><th>Email</th><th>Login?</th><th>Registered</th>
+        </tr></thead>
+        <tbody id="patientsBody"><tr><td colspan="7" class="loading">Enter the admin key and click Load Data.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Hospitals -->
+  <div class="panel">
+    <div class="panel-head">
+      <h3>🏥 Hospitals</h3>
+    </div>
+    <!-- Add hospital form -->
+    <div class="add-hospital-form" style="margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)">
+      <div class="fg"><label>Hospital Name</label><input id="hName" placeholder="Apollo Hospital"/></div>
+      <div class="fg"><label>City</label><input id="hCity" placeholder="Mumbai"/></div>
+      <div class="fg"><label>License No</label><input id="hLicense" placeholder="MH-XXXX-2024"/></div>
+      <div class="fg"><label>Portal Password</label><input type="password" id="hPass" placeholder="Min 6 chars"/></div>
+      <button class="btn-sm" onclick="addHospital()" style="margin-bottom:0">+ Add</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="data-table">
+        <thead><tr><th>Name</th><th>City</th><th>License</th><th>Reports</th><th>Consents</th></tr></thead>
+        <tbody id="hospitalsBody"><tr><td colspan="5" class="loading">Load data to see hospitals.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Recent Reports -->
+  <div class="panel">
+    <div class="panel-head"><h3>📋 Recent Reports (last 50)</h3></div>
+    <div style="overflow-x:auto">
+      <table class="data-table">
+        <thead><tr><th>Patient ID</th><th>Type</th><th>Doctor</th><th>Hospital</th><th>Uploaded</th></tr></thead>
+        <tbody id="reportsBody"><tr><td colspan="5" class="loading">Load data to see reports.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  let adminKey = () => document.getElementById('adminKey').value || 'healthid_admin_2026';
+
+  async function apiFetch(url) {
+    const res = await fetch(url, { headers: { 'X-Admin-Key': adminKey() } });
+    return res.json();
+  }
+
+  async function loadAll() {
+    loadStats();
+    loadPatients('');
+    loadHospitals();
+    loadReports();
+  }
+
+  async function loadStats() {
+    const data = await apiFetch('/api/admin/stats');
+    if (!data.success) { alert('Wrong admin key or server error'); return; }
+    const s = data.stats;
+    document.getElementById('sPatients').textContent  = s.totalPatients;
+    document.getElementById('sHospitals').textContent = s.totalHospitals;
+    document.getElementById('sReports').textContent   = s.totalReports;
+    document.getElementById('sConsents').textContent  = s.activeConsents;
+    document.getElementById('sVitals').textContent    = s.vitalsLogged;
+  }
+
+  async function loadPatients(q = '') {
+    document.getElementById('patientsBody').innerHTML = '<tr><td colspan="7" class="loading">Loading…</td></tr>';
+    const data = await apiFetch(`/api/admin/patients?q=${encodeURIComponent(q)}&limit=30`);
+    if (!data.success) return;
+    const rows = data.patients.map(p => `
+      <tr>
+        <td style="color:var(--accent);font-weight:700;font-family:monospace">${p.health_id}</td>
+        <td>${p.name}</td>
+        <td>${p.mobile || '—'}</td>
+        <td><span class="badge badge-${p.blood_group?.includes('+') ? 'green':'blue'}">${p.blood_group || '—'}</span></td>
+        <td style="color:var(--text-3)">${p.email || '—'}</td>
+        <td><span class="badge ${p.has_login ? 'badge-green':'badge-grey'}">${p.has_login ? '✓ Yes':'✗ No'}</span></td>
+        <td style="color:var(--text-3)">${new Date(p.created_at).toLocaleDateString('en-IN')}</td>
+      </tr>`).join('');
+    document.getElementById('patientsBody').innerHTML = rows || '<tr><td colspan="7" class="loading">No patients found.</td></tr>';
+  }
+
+  let searchTimer;
+  function searchPatients() {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => loadPatients(document.getElementById('patientSearch').value), 400);
+  }
+
+  async function loadHospitals() {
+    const data = await apiFetch('/api/admin/hospitals');
+    if (!data.success) return;
+    const rows = data.hospitals.map(h => `
+      <tr>
+        <td style="font-weight:700">${h.name}</td>
+        <td>${h.city || '—'}</td>
+        <td style="font-family:monospace;color:var(--accent)">${h.license_no || '—'}</td>
+        <td>${h.report_count}</td>
+        <td>${h.consent_count}</td>
+      </tr>`).join('');
+    document.getElementById('hospitalsBody').innerHTML = rows || '<tr><td colspan="5" class="loading">No hospitals.</td></tr>';
+  }
+
+  async function loadReports() {
+    const data = await apiFetch('/api/admin/reports');
+    if (!data.success) return;
+    const rows = data.reports.map(r => `
+      <tr>
+        <td style="font-family:monospace;color:var(--accent)">${r.patient_health_id}</td>
+        <td><span class="badge badge-blue">${r.report_type}</span></td>
+        <td>${r.doctor_name || '—'}</td>
+        <td>${r.hospital_name || '—'}</td>
+        <td style="color:var(--text-3)">${new Date(r.uploaded_at).toLocaleDateString('en-IN')}</td>
+      </tr>`).join('');
+    document.getElementById('reportsBody').innerHTML = rows || '<tr><td colspan="5" class="loading">No reports.</td></tr>';
+  }
+
+  async function addHospital() {
+    const name    = document.getElementById('hName').value.trim();
+    const city    = document.getElementById('hCity').value.trim();
+    const license = document.getElementById('hLicense').value.trim();
+    const pass    = document.getElementById('hPass').value;
+    if (!name || !license || !pass) { alert('Name, License No, and Password are required'); return; }
+
+    const res = await fetch('/api/admin/hospitals', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Key': adminKey() },
+      body: JSON.stringify({ name, city, licenseNo: license, password: pass }),
+    });
+    const data = await res.json();
+    if (data.success) {
+      alert(`✅ Hospital "${name}" added! They can now log in.`);
+      ['hName','hCity','hLicense','hPass'].forEach(id => document.getElementById(id).value = '');
+      loadHospitals();
+      loadStats();
+    } else {
+      alert('Error: ' + data.message);
+    }
+  }
+
+  // Auto-load on page open
+  window.addEventListener('load', () => setTimeout(loadAll, 300));
+</script>
+</body>
+</html>

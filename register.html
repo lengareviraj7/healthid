@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Create Your Health ID — HealthID India</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .register-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;position:relative;overflow:hidden}
+    .reg-bg{position:absolute;inset:0;pointer-events:none}
+    .reg-box{
+      background:var(--bg-card);border:1px solid var(--border);border-radius:24px;
+      width:100%;max-width:520px;padding:2.5rem;position:relative;z-index:2;
+    }
+    .reg-logo{display:flex;align-items:center;gap:.6rem;margin-bottom:2rem;font-size:1.1rem;font-weight:800;font-family:'Space Grotesk',sans-serif}
+    .prog-bar{display:flex;align-items:center;gap:.5rem;margin-bottom:2rem}
+    .prog-step{
+      width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font-size:.75rem;font-weight:800;border:2px solid var(--border-2);color:var(--text-3);transition:all .3s;
+    }
+    .prog-step.done{background:var(--accent);border-color:var(--accent);color:#000}
+    .prog-step.active{border-color:var(--accent);color:var(--accent)}
+    .prog-line{flex:1;height:2px;background:var(--border);border-radius:2px;transition:all .3s}
+    .prog-line.done{background:var(--accent)}
+    .step-form{display:none}
+    .step-form.active{display:block}
+    .step-title{font-size:1.2rem;font-weight:800;margin-bottom:.3rem;font-family:'Space Grotesk',sans-serif}
+    .step-sub{color:var(--text-2);font-size:.88rem;margin-bottom:1.5rem}
+    .form-group{margin-bottom:1rem}
+    .form-label{display:block;font-size:.78rem;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem}
+    .form-input{
+      width:100%;background:var(--bg-2);border:1px solid var(--border-2);color:var(--text);
+      padding:.8rem 1rem;border-radius:12px;font-size:.95rem;font-family:inherit;transition:all .2s;
+    }
+    .form-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+    .otp-inputs{display:flex;gap:.5rem;justify-content:center;width:100%}
+    .otp-digit{
+      width:calc((100% - 2.5rem) / 6);max-width:52px;min-width:36px;
+      text-align:center;font-size:1.4rem;font-weight:800;padding:.6rem .2rem;
+      background:var(--bg-2);border:2px solid var(--border-2);color:var(--text);
+      border-radius:10px;font-family:'Space Grotesk',sans-serif;transition:all .2s;
+      flex:0 0 auto;
+    }
+    .otp-digit:focus{outline:none;border-color:var(--accent);background:rgba(0,212,154,.05)}
+    .btn-full{width:100%;justify-content:center;margin-top:1.25rem;padding:.85rem;font-size:.95rem}
+    .btn-back{background:none;border:1px solid var(--border-2);color:var(--text-2);cursor:pointer;padding:.7rem 1.2rem;border-radius:10px;font-size:.88rem;font-weight:600;font-family:inherit;transition:all .2s}
+    .btn-back:hover{border-color:var(--text-2);color:var(--text)}
+    .form-footer{display:flex;align-items:center;justify-content:space-between;margin-top:1rem}
+    .lang-hint{font-size:.75rem;color:var(--text-3)}
+    /* Success state */
+    .success-box{text-align:center;padding:1rem 0}
+    .success-icon{font-size:4rem;margin-bottom:1rem;animation:bounce .6s ease}
+    @keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+    .gen-card{
+      background:linear-gradient(135deg,#0f2027,#1a3a4a);border:1px solid rgba(0,212,154,.3);
+      border-radius:16px;padding:1.5rem;margin:1.5rem 0;text-align:center;
+    }
+    .gen-id{font-size:1.5rem;font-weight:900;color:var(--accent);letter-spacing:.08em;font-family:'Space Grotesk',sans-serif}
+    .gen-name{font-size:1rem;font-weight:700;margin-top:.3rem}
+    .gen-sub{font-size:.78rem;color:var(--text-2);margin-top:.2rem}
+    .qr-small{width:80px;height:80px;background:white;border-radius:10px;margin:.75rem auto 0;display:grid;place-items:center}
+    .qr-s-inner{width:68px;height:68px;background-image:repeating-linear-gradient(0deg,#000 0,#000 5px,transparent 5px,transparent 10px),repeating-linear-gradient(90deg,#000 0,#000 5px,transparent 5px,transparent 10px);border-radius:4px}
+    .consent-check{display:flex;gap:.6rem;align-items:flex-start;margin-bottom:.5rem}
+    .consent-check input{margin-top:.1rem;accent-color:var(--accent);width:15px;height:15px;flex-shrink:0}
+    .consent-check label{font-size:.78rem;color:var(--text-2);line-height:1.5}
+    select.form-input option{background:var(--bg-card)}
+  </style>
+</head>
+<body style="background:var(--bg)">
+  <div class="register-page">
+    <div class="reg-bg">
+      <div class="orb orb-1" style="opacity:.2"></div>
+      <div class="orb orb-2" style="opacity:.15"></div>
+    </div>
+    <div class="reg-box">
+      <div class="reg-logo">
+        <div class="logo-icon">⚕</div>
+        Health<span class="accent">ID</span> India
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="prog-bar">
+        <div class="prog-step active" id="ps1">1</div>
+        <div class="prog-line" id="pl1"></div>
+        <div class="prog-step" id="ps2">2</div>
+        <div class="prog-line" id="pl2"></div>
+        <div class="prog-step" id="ps3">3</div>
+        <div class="prog-line" id="pl3"></div>
+        <div class="prog-step" id="ps4">✓</div>
+      </div>
+
+      <!-- Step 1: Basic Info -->
+      <div class="step-form active" id="step1">
+        <div class="step-title">Personal Information</div>
+        <div class="step-sub">Ekda register karo, lifetime secure raho. Takes 2 minutes.</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" type="text" placeholder="Rahul" id="fname"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" type="text" placeholder="Sharma" id="lname"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date of Birth</label>
+          <input class="form-input" type="date" id="dob"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Mobile Number</label>
+            <input class="form-input" type="tel" placeholder="+91 98765 43210" id="mobile"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Blood Group</label>
+            <select class="form-input" id="blood">
+              <option>Select</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Known Allergies (if any)</label>
+          <input class="form-input" type="text" placeholder="e.g. Penicillin, Aspirin, or None"/>
+        </div>
+        <button class="btn-primary btn-full" onclick="goToStep(2)">Continue →</button>
+        <div class="form-footer">
+          <span class="lang-hint">Available in: English | हिंदी | मराठी</span>
+        </div>
+      </div>
+
+      <!-- Step 2: Aadhaar Verification -->
+      <div class="step-form" id="step2">
+        <div class="step-title">Aadhaar Verification</div>
+        <div class="step-sub">Your Aadhaar is used only for identity — never stored as plain text.</div>
+        <div class="form-group">
+          <label class="form-label">Aadhaar Number</label>
+          <input class="form-input" type="text" placeholder="XXXX XXXX XXXX" maxlength="14" id="aadhaar"
+            oninput="formatAadhaar(this)"/>
+        </div>
+        <div style="background:rgba(0,212,154,.05);border:1px solid rgba(0,212,154,.15);border-radius:10px;padding:.75rem;margin-bottom:1rem;font-size:.78rem;color:var(--text-2)">
+          🔐 Aadhaar number is SHA-256 hashed before storage. We never store your raw Aadhaar. Compliant with UIDAI guidelines.
+        </div>
+        <button class="btn-primary btn-full" onclick="sendAadhaarOTP()" id="otpBtn">Send OTP to Aadhaar Mobile</button>
+
+        <div id="aadhaarOTPBox" style="display:none;margin-top:1.25rem">
+          <div style="text-align:center;margin-bottom:1rem">
+            <div style="font-size:.82rem;color:var(--accent);margin-bottom:.3rem">✓ OTP sent to Aadhaar-linked number</div>
+            <div style="font-size:.72rem;color:var(--text-3)">Valid for 5 minutes</div>
+          </div>
+          <label class="form-label">Enter 6-Digit OTP</label>
+          <div class="otp-inputs">
+            <input class="otp-digit" type="text" maxlength="1" oninput="otpNav(this,null,document.querySelectorAll('.otp-digit')[1])"/>
+            <input class="otp-digit" type="text" maxlength="1" oninput="otpNav(this,document.querySelectorAll('.otp-digit')[0],document.querySelectorAll('.otp-digit')[2])"/>
+            <input class="otp-digit" type="text" maxlength="1" oninput="otpNav(this,document.querySelectorAll('.otp-digit')[1],document.querySelectorAll('.otp-digit')[3])"/>
+            <input class="otp-digit" type="text" maxlength="1" oninput="otpNav(this,document.querySelectorAll('.otp-digit')[2],document.querySelectorAll('.otp-digit')[4])"/>
+            <input class="otp-digit" type="text" maxlength="1" oninput="otpNav(this,document.querySelectorAll('.otp-digit')[3],document.querySelectorAll('.otp-digit')[5])"/>
+            <input class="otp-digit" type="text" maxlength="1" oninput="otpNav(this,document.querySelectorAll('.otp-digit')[4],null)"/>
+          </div>
+          <button class="btn-primary btn-full" onclick="goToStep(3)">Verify &amp; Continue →</button>
+        </div>
+        <div class="form-footer" style="margin-top:1rem">
+          <button class="btn-back" onclick="goToStep(1)">← Back</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Preferences -->
+      <div class="step-form" id="step3">
+        <div class="step-title">Privacy &amp; Preferences</div>
+        <div class="step-sub">Control who can access your health data and how.</div>
+        <div class="form-group">
+          <label class="form-label">Preferred Language</label>
+          <select class="form-input">
+            <option>English</option>
+            <option>हिंदी (Hindi)</option>
+            <option>मराठी (Marathi)</option>
+            <option>தமிழ் (Tamil)</option>
+            <option>తెలుగు (Telugu)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-top:1rem">
+          <label class="form-label" style="margin-bottom:.75rem">Consent Preferences</label>
+          <div class="consent-check">
+            <input type="checkbox" id="c1" checked/>
+            <label for="c1">Hospitals must request OTP before accessing my records</label>
+          </div>
+          <div class="consent-check">
+            <input type="checkbox" id="c2" checked/>
+            <label for="c2">Notify me when any report is uploaded to my account</label>
+          </div>
+          <div class="consent-check">
+            <input type="checkbox" id="c3"/>
+            <label for="c3">Allow emergency access to blood group &amp; allergies without OTP</label>
+          </div>
+          <div class="consent-check">
+            <input type="checkbox" id="c4" checked/>
+            <label for="c4">Send medicine reminders via SMS/WhatsApp</label>
+          </div>
+        </div>
+        <div class="consent-check" style="margin-top:.5rem">
+          <input type="checkbox" id="terms"/>
+          <label for="terms">I agree to the <a href="#" style="color:var(--accent)">Terms of Service</a> and <a href="#" style="color:var(--accent)">Privacy Policy</a>. I confirm this is my own Aadhaar.</label>
+        </div>
+        <button class="btn-primary btn-full" onclick="generateID()">Generate My Health ID 🚀</button>
+        <div class="form-footer" style="margin-top:1rem">
+          <button class="btn-back" onclick="goToStep(2)">← Back</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Success -->
+      <div class="step-form" id="step4">
+        <div class="success-box">
+          <div class="success-icon">🎉</div>
+          <div class="step-title">Your Health ID is Ready!</div>
+          <div class="step-sub">Welcome to HealthID India. Your lifelong health identity has been created.</div>
+          <div class="gen-card">
+            <div style="font-size:.7rem;color:var(--accent);font-weight:700;letter-spacing:.1em;margin-bottom:.5rem">YOUR HEALTH ID</div>
+            <div class="gen-id" id="generatedID">MH-2025-48291</div>
+            <div class="gen-name" id="generatedName">Rahul Sharma</div>
+            <div class="gen-sub">Issued: March 14, 2026 · Govt. Verified · Patent Pending</div>
+            <div class="qr-small"><div class="qr-s-inner"></div></div>
+          </div>
+          <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+            <a href="patient.html" class="btn-primary">Go to Dashboard →</a>
+            <button class="btn-ghost" onclick="alert('ID Card downloaded!')">↓ Download Card</button>
+          </div>
+          <div style="margin-top:1.25rem;font-size:.78rem;color:var(--text-3)">
+            Share via: 
+            <a href="#" style="color:var(--accent);margin-left:.4rem">📱 WhatsApp</a>
+            <a href="#" style="color:var(--accent);margin-left:.8rem">📧 Email</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

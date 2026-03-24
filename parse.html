@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Report Parser — HealthID India</title>
+  <meta name="description" content="HealthID AI instantly parses lab reports, prescriptions, X-rays, and discharge summaries into structured health data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="parse.css" />
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">⚕</div>
+      <span>Health<span class="accent">ID</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#features">Features</a></li>
+      <li><a href="index.html#how-it-works">How it Works</a></li>
+      <li><a href="hospital.html">Hospital Portal</a></li>
+      <li><a href="legal.html">Legal</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="patient.html" class="btn-ghost">Sign In</a>
+      <a href="register.html" class="btn-primary">Create Health ID</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="parse-hero">
+  <div class="parse-hero-bg">
+    <div class="orb orb-1" style="opacity:.12"></div>
+    <div class="orb orb-2" style="opacity:.08"></div>
+    <div class="grid-pattern"></div>
+  </div>
+  <div class="container parse-hero-inner">
+    <div class="parse-hero-text">
+      <div class="parse-ai-badge">
+        <div class="ai-pulse"></div>
+        <span>Powered by HealthID AI</span>
+      </div>
+      <h1>Medical Report <span class="gradient-text">Parser</span></h1>
+      <p>Paste any lab report, prescription, discharge summary, or radiology note. Our AI extracts structured data in seconds — ready for your patient's health vault.</p>
+      <div class="parse-capabilities">
+        <span class="cap-chip">🧪 Lab Reports</span>
+        <span class="cap-chip">💊 Prescriptions</span>
+        <span class="cap-chip">🩻 Radiology</span>
+        <span class="cap-chip">💉 Vaccines</span>
+        <span class="cap-chip">🏥 Discharge Notes</span>
+      </div>
+    </div>
+    <div class="parse-hero-stats">
+      <div class="hstat"><div class="hstat-num">5</div><div class="hstat-label">Report types</div></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><div class="hstat-num">&lt;2s</div><div class="hstat-label">Parse time</div></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><div class="hstat-num">FHIR</div><div class="hstat-label">Compatible output</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARSER WORKSPACE ===== -->
+<section class="parser-section" id="parser">
+  <div class="container">
+
+    <!-- Top bar -->
+    <div class="parser-topbar">
+      <div class="parser-topbar-left">
+        <div class="section-tag" style="margin:0">Report Parser</div>
+        <span class="parser-version">System Prompt v2.1 · ABDM schema</span>
+      </div>
+      <div class="parser-topbar-right">
+        <button class="parser-btn-outline" id="btnLoadSample" onclick="loadSample()">Load Sample Report</button>
+        <button class="parser-btn-outline" id="btnClear" onclick="clearAll()">Clear</button>
+        <button class="parser-btn-primary" id="btnParse" onclick="parseReport()">
+          <span id="parseBtnText">⚡ Parse Report</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sample pills -->
+    <div class="sample-pills">
+      <span style="font-size:.75rem;color:var(--text-3);font-weight:600">Try a sample:</span>
+      <button class="sample-pill" onclick="loadSampleByType('lab')">Blood Test CBC</button>
+      <button class="sample-pill" onclick="loadSampleByType('prescription')">Prescription</button>
+      <button class="sample-pill" onclick="loadSampleByType('discharge')">Discharge Summary</button>
+      <button class="sample-pill" onclick="loadSampleByType('radiology')">Chest X-Ray</button>
+      <button class="sample-pill" onclick="loadSampleByType('vaccine')">Vaccine Card</button>
+    </div>
+
+    <!-- Main workspace -->
+    <div class="parser-workspace" id="workspace">
+
+      <!-- Input panel -->
+      <div class="parser-panel input-panel" id="inputPanel">
+        <div class="panel-header">
+          <div class="panel-title">📋 Report Input</div>
+          <div class="panel-subtitle">Paste report text · Hindi/Marathi supported</div>
+        </div>
+        <div class="input-type-row">
+          <label class="type-radio" id="label-text">
+            <input type="radio" name="inputType" value="text" checked onchange="switchInputType('text')" /> Text / Copy-paste
+          </label>
+          <label class="type-radio" id="label-file">
+            <input type="radio" name="inputType" value="file" onchange="switchInputType('file')" /> File Upload (demo)
+          </label>
+        </div>
+        <div id="textInputWrap">
+          <textarea id="reportText" class="report-textarea" placeholder="Paste your medical report text here...
+
+Example:
+Patient: Rahul Sharma, Age 34
+Date: 12/03/2026
+Hospital: Apollo Hospitals, Mumbai
+
+COMPLETE BLOOD COUNT
+Hemoglobin: 11.2 g/dL (Ref: 13.0-17.0) — LOW
+WBC: 8,400 /μL (Ref: 4,000-11,000) — NORMAL
+Platelets: 1,42,000 /μL (Ref: 1,50,000-4,00,000) — LOW
+Blood Sugar (Random): 287 mg/dL — HIGH
+
+Dr. Anita Mehta, MD
+Consultant Physician"></textarea>
+        </div>
+        <div id="fileInputWrap" style="display:none">
+          <div class="file-drop-area" id="fileDropArea" onclick="document.getElementById('fileInput').click()">
+            <div class="file-drop-icon">📄</div>
+            <div class="file-drop-title">Drop PDF, Image, or Text file here</div>
+            <div class="file-drop-sub">or click to browse · Demo mode reads file name only</div>
+            <input type="file" id="fileInput" style="display:none" accept=".pdf,.txt,.jpg,.png" onchange="handleFileUpload(this)" />
+          </div>
+          <div id="fileNameDisplay" class="file-name-display" style="display:none"></div>
+        </div>
+
+        <div class="char-count-row">
+          <span id="charCount" class="char-count">0 characters</span>
+          <span class="char-count" style="color:var(--text-3)">Max 10,000</span>
+        </div>
+
+        <!-- System prompt preview -->
+        <details class="system-prompt-details">
+          <summary class="system-prompt-summary">🤖 View System Prompt (ABDM Schema)</summary>
+          <div class="system-prompt-body">
+            <pre class="system-prompt-code">SYSTEM: You are a medical report parser for the Universal Health
+ID System (India). Extract structured data from lab reports,
+prescriptions, X-rays, and discharge summaries.
+
+Schema: report_type · report_date · doctor_name · hospital_name
+· patient_name · summary · key_findings · critical_values
+· medications · test_results · follow_up_required · follow_up_note · tags
+
+Critical flags: Hb &lt; 7 | Creatinine &gt; 5 | Blood Sugar &gt; 400
+| Na &lt; 120 or &gt; 160 | BP &gt; 180/120</pre>
+          </div>
+        </details>
+      </div>
+
+      <!-- Output panel -->
+      <div class="parser-panel output-panel" id="outputPanel">
+        <div class="panel-header">
+          <div class="panel-title">🔬 Parsed Output</div>
+          <div class="panel-actions">
+            <button class="panel-btn" id="btnCopyJson" onclick="copyJson()" style="display:none">Copy JSON</button>
+            <button class="panel-btn" id="btnSaveVault" onclick="saveToVault()" style="display:none">Save to Vault</button>
+          </div>
+        </div>
+
+        <!-- Empty state -->
+        <div class="output-empty" id="outputEmpty">
+          <div class="empty-icon">🩺</div>
+          <div class="empty-title">Waiting for report</div>
+          <div class="empty-sub">Paste a report on the left and click ⚡ Parse Report — results appear here as structured fields and raw JSON</div>
+        </div>
+
+        <!-- Loading state -->
+        <div class="output-loading" id="outputLoading" style="display:none">
+          <div class="loading-brain">
+            <div class="brain-pulse">🧠</div>
+            <div class="loading-bars">
+              <div class="lbar" style="animation-delay:0s"></div>
+              <div class="lbar" style="animation-delay:.15s"></div>
+              <div class="lbar" style="animation-delay:.3s"></div>
+              <div class="lbar" style="animation-delay:.45s"></div>
+              <div class="lbar" style="animation-delay:.6s"></div>
+            </div>
+          </div>
+          <div class="loading-steps" id="loadingSteps">
+            <div class="lstep active" id="step1">Tokenising report text...</div>
+            <div class="lstep" id="step2">Identifying report type...</div>
+            <div class="lstep" id="step3">Extracting test values...</div>
+            <div class="lstep" id="step4">Flagging critical values...</div>
+            <div class="lstep" id="step5">Building FHIR schema...</div>
+          </div>
+        </div>
+
+        <!-- Result state -->
+        <div class="output-result" id="outputResult" style="display:none">
+
+          <!-- View toggle -->
+          <div class="output-view-toggle">
+            <button class="view-btn active" id="btnStructured" onclick="switchView('structured')">Structured View</button>
+            <button class="view-btn" id="btnRawJson" onclick="switchView('json')">Raw JSON</button>
+          </div>
+
+          <!-- Critical alert banner -->
+          <div class="critical-banner" id="criticalBanner" style="display:none">
+            <div class="critical-icon">🚨</div>
+            <div>
+              <div class="critical-title">CRITICAL VALUES DETECTED</div>
+              <div class="critical-items" id="criticalItems"></div>
+            </div>
+          </div>
+
+          <!-- Structured view -->
+          <div id="structuredView">
+
+            <!-- Header card -->
+            <div class="result-header-card">
+              <div class="result-type-badge" id="resultTypeBadge">LAB REPORT</div>
+              <div class="result-meta">
+                <div class="result-meta-item"><span class="rmeta-label">Patient</span><span class="rmeta-val" id="rmPatient">—</span></div>
+                <div class="result-meta-item"><span class="rmeta-label">Doctor</span><span class="rmeta-val" id="rmDoctor">—</span></div>
+                <div class="result-meta-item"><span class="rmeta-label">Hospital</span><span class="rmeta-val" id="rmHospital">—</span></div>
+                <div class="result-meta-item"><span class="rmeta-label">Date</span><span class="rmeta-val" id="rmDate">—</span></div>
+              </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="result-section">
+              <div class="result-section-title">📝 Summary</div>
+              <p class="result-summary" id="resultSummary"></p>
+            </div>
+
+            <!-- Key Findings -->
+            <div class="result-section" id="findingsSection">
+              <div class="result-section-title">🔍 Key Findings</div>
+              <ul class="findings-list" id="findingsList"></ul>
+            </div>
+
+            <!-- Test Results table -->
+            <div class="result-section" id="testSection" style="display:none">
+              <div class="result-section-title">🧪 Test Results</div>
+              <div class="test-table-wrap">
+                <table class="test-table">
+                  <thead><tr><th>Test</th><th>Value</th><th>Normal Range</th><th>Status</th></tr></thead>
+                  <tbody id="testTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Medications -->
+            <div class="result-section" id="medSection" style="display:none">
+              <div class="result-section-title">💊 Medications</div>
+              <div class="med-grid" id="medGrid"></div>
+            </div>
+
+            <!-- Follow-up -->
+            <div class="result-section" id="followupSection" style="display:none">
+              <div class="follow-up-card" id="followupCard">
+                <div class="fu-icon">📅</div>
+                <div><div class="fu-title">Follow-up Required</div><div class="fu-note" id="fuNote"></div></div>
+              </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="result-section">
+              <div class="result-section-title">🏷️ Tags</div>
+              <div class="tags-row" id="tagsRow"></div>
+            </div>
+
+          </div>
+
+          <!-- Raw JSON view -->
+          <div id="jsonView" style="display:none">
+            <div class="json-toolbar">
+              <span class="json-label">application/json · FHIR-compatible · ABDM schema</span>
+              <button class="panel-btn" onclick="copyJson()">Copy</button>
+            </div>
+            <pre class="json-output" id="jsonOutput"></pre>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== HOW IT INTEGRATES ===== -->
+<section class="integrate-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Integration</div>
+      <h2>How the Parser Fits In</h2>
+      <p>From physical report to patient vault in three steps.</p>
+    </div>
+    <div class="integrate-flow">
+      <div class="iflow-step">
+        <div class="iflow-num">01</div>
+        <div class="iflow-icon">📄</div>
+        <h4>Receive Report</h4>
+        <p>Hospital receives physical or digital report from lab. Lab tech pastes or uploads it here.</p>
+      </div>
+      <div class="iflow-arrow">→</div>
+      <div class="iflow-step">
+        <div class="iflow-num">02</div>
+        <div class="iflow-icon">🤖</div>
+        <h4>AI Parses</h4>
+        <p>HealthID AI extracts all test values, medications, flags critical values, and builds FHIR JSON in &lt;2 seconds.</p>
+      </div>
+      <div class="iflow-arrow">→</div>
+      <div class="iflow-step">
+        <div class="iflow-num">03</div>
+        <div class="iflow-icon">✅</div>
+        <h4>Patient Consents &amp; Saves</h4>
+        <p>Hospital sends OTP to patient. On approval, structured record is saved to their health vault — searchable forever.</p>
+      </div>
+      <div class="iflow-arrow">→</div>
+      <div class="iflow-step">
+        <div class="iflow-num">04</div>
+        <div class="iflow-icon">📊</div>
+        <h4>Vitals Auto-Updated</h4>
+        <p>BP, blood sugar, Hb values from the report automatically update the patient's vitals chart and health score.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:1rem">
+          <div class="logo-icon">⚕</div>
+          <span style="font-size:1.3rem;font-weight:700">Health<span class="accent">ID</span></span>
+        </div>
+        <p>India's Universal Health Identity System. One ID. Every record. Lifelong security.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">𝕏</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">@</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Patient</h4>
+        <a href="register.html">Create Health ID</a>
+        <a href="patient.html">Dashboard</a>
+        <a href="#">My Reports</a>
+        <a href="#">Emergency Card</a>
+      </div>
+      <div class="footer-col">
+        <h4>Hospital</h4>
+        <a href="hospital.html">Hospital Portal</a>
+        <a href="parse.html">Report Parser</a>
+        <a href="#">API Docs</a>
+        <a href="#">Analytics</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal & Info</h4>
+        <a href="legal.html#privacy">Privacy Policy</a>
+        <a href="legal.html#terms">Terms of Service</a>
+        <a href="legal.html#abdm">ABDM Compliance</a>
+        <a href="legal.html#patent">Patent Info</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 HealthID India · Patent Pending · ABDM Compliant · Made in 🇮🇳 India</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" class="parse-toast"></div>
+
+<script src="app.js"></script>
+<script>
+
+/* =========================================================
+   SAMPLE REPORT DATASETS
+   ========================================================= */
+const SAMPLES = {
+  lab: `Patient: Rahul Sharma, Age 34, Male
+Date: 12/03/2026
+Hospital: Apollo Hospitals, Mumbai
+Ref. Dr: Dr. Anita Mehta, MD Consultant Physician
+Reg. No: APL-2026-07812
+
+COMPLETE BLOOD COUNT (CBC)
+------------------------------
+Hemoglobin (Hb):        11.2 g/dL     [Ref: 13.0–17.0]   LOW
+RBC Count:              4.1 million/μL [Ref: 4.5–5.9]     LOW
+WBC Count:              8,400 /μL     [Ref: 4,000–11,000] NORMAL
+Platelets:              1,42,000 /μL  [Ref: 1,50,000–4,00,000] LOW
+MCV:                    72 fL         [Ref: 80–100]       LOW
+MCH:                    24 pg         [Ref: 27–33]        LOW
+
+BIOCHEMISTRY
+------------------------------
+Blood Sugar (Random):   287 mg/dL     [Ref: <200]         HIGH
+HbA1c:                  8.2%          [Ref: <5.7%]        HIGH
+Sr. Creatinine:         1.1 mg/dL     [Ref: 0.7–1.3]     NORMAL
+Urea:                   28 mg/dL      [Ref: 17–50]        NORMAL
+
+Note: Anaemia with microcytic features noted. Elevated blood sugar consistent with uncontrolled diabetes. Recommend iron studies and diabetologist consultation.`,
+
+  prescription: `PRESCRIPTION
+Apollo Hospitals, Mumbai
+Date: 12 March 2026
+
+Patient: Priya Nair, F/32
+Health ID: MH-2025-38821
+
+Diagnosis: Type 2 Diabetes Mellitus (E11), Iron Deficiency Anaemia (D50)
+
+Rx:
+1. Tab. Metformin 500 mg — 1-0-1 with meals × 90 days
+2. Tab. Glimepiride 1 mg — 1-0-0 before breakfast × 30 days
+3. Tab. Fersolate 150 mg — 0-1-0 after lunch × 60 days
+4. Cap. Vitamin B12 1500 mcg — 1-0-0 × 30 days
+5. Syrup Haematinic 15 mL — 0-0-1 at bedtime × 30 days
+
+Advice:
+- Monitor blood sugar daily (fasting + PP)
+- Low-glycaemic diet; avoid refined carbohydrates
+- Retest CBC and HbA1c after 8 weeks
+
+Follow-up: 6 weeks
+Dr. Anita Mehta MD, MBBS
+Reg No: MMC/2010/48291`,
+
+  discharge: `DISCHARGE SUMMARY
+Max Healthcare, Pune
+IPD No: MPUN-2026-001827
+Date of Admission: 05/03/2026
+Date of Discharge: 11/03/2026
+
+Patient: Suresh Patil, M/58
+Health ID: MH-2024-10042
+Address: Kothrud, Pune – 411038
+
+DIAGNOSIS: Acute Myocardial Infarction (STEMI, Anterior wall) — I21.09
+
+HISTORY: Patient presented with chest pain radiating to left arm, diaphoresis, dyspnoea for 3 hours. ECG showed ST elevation in V1–V4. Troponin I: 18.4 ng/mL (CRITICAL).
+
+PROCEDURE: Primary PCI with stenting to LAD (Drug-Eluting Stent, 3.0×28mm) performed on 05/03/2026.
+
+IN-HOSPITAL COURSE: Haemodynamically stable post procedure. No arrhythmias. Echo EF 45%.
+
+DISCHARGE MEDICATIONS:
+1. Tab. Aspirin 75 mg — 1-0-0
+2. Tab. Clopidogrel 75 mg — 1-0-0
+3. Tab. Atorvastatin 80 mg — 0-0-1
+4. Tab. Ramipril 2.5 mg — 1-0-0
+5. Tab. Metoprolol 25 mg — 1-0-1
+
+FOLLOW-UP: Cardiology OPD in 7 days. Repeat Echo at 4 weeks.
+Treating Consultant: Dr. Vijay Desai, DM Cardiology`,
+
+  radiology: `RADIOLOGY REPORT
+Nanavati Max Super Speciality Hospital, Mumbai
+Date: 10/03/2026
+Ref. Dr: Dr. P. Sharma
+
+Patient: Kavita Joshi, F/45
+Health ID: MH-2023-55129
+Study: Chest X-Ray PA View
+
+CLINICAL INDICATION: Persistent cough, fever, breathlessness for 10 days.
+
+FINDINGS:
+- Increased bronchovascular markings bilaterally
+- Consolidation noted in right lower lobe (suggestive of pneumonia)
+- No pleural effusion
+- Cardiac silhouette within normal limits
+- Trachea midline
+- Costophrenic angles sharp on left, mildly blunted on right
+
+IMPRESSION:
+Right lower lobe pneumonia. Correlate clinically and with sputum culture.
+
+Reporting Radiologist: Dr. S. Menon, DMRE, DNB Radiology
+Reg No: MMC/2009/12038`,
+
+  vaccine: `VACCINATION RECORD
+Government of India — Immunisation Programme
+Health ID: MH-2022-78321
+Patient: Arun Kumar, M/29
+DOB: 15 June 1997
+
+VACCINES ADMINISTERED:
+1. COVID-19 Covishield Dose 1 — 15/01/2021 — Batch SII-01A
+   Given at: Primary Health Centre, Boisar
+2. COVID-19 Covishield Dose 2 — 20/04/2021 — Batch SII-02B
+   Given at: PHC Boisar
+3. COVID-19 Booster (Corbevax) — 10/12/2022 — Batch BB-09C
+   Given at: Apollo Boisar
+
+DUE VACCINES:
+- Influenza (Flu Shot) — due annually
+- Hepatitis B Booster — check titre before
+
+Immunisation Officer: Dr. Rekha Gupta
+Block Medical Officer, Palghar`
+};
+
+/* =========================================================
+   UI FUNCTIONS
+   ========================================================= */
+let parsedJson = null;
+
+function loadSample() {
+  loadSampleByType('lab');
+}
+
+function loadSampleByType(type) {
+  document.getElementById('reportText').value = SAMPLES[type] || SAMPLES.lab;
+  updateCharCount();
+  // Activate text input if file mode was on
+  document.querySelectorAll('input[name=inputType]')[0].checked = true;
+  switchInputType('text');
+}
+
+function clearAll() {
+  document.getElementById('reportText').value = '';
+  updateCharCount();
+  showEmpty();
+  parsedJson = null;
+  document.getElementById('btnCopyJson').style.display = 'none';
+  document.getElementById('btnSaveVault').style.display = 'none';
+}
+
+function switchInputType(type) {
+  document.getElementById('textInputWrap').style.display = type === 'text' ? 'block' : 'none';
+  document.getElementById('fileInputWrap').style.display = type === 'file' ? 'block' : 'none';
+}
+
+function handleFileUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const disp = document.getElementById('fileNameDisplay');
+  disp.textContent = `📎 ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+  disp.style.display = 'block';
+  // In demo mode, inject sample text based on file name
+  if (file.name.toLowerCase().includes('prescription')) loadSampleByType('prescription');
+  else if (file.name.toLowerCase().includes('discharge')) loadSampleByType('discharge');
+  else if (file.name.toLowerCase().includes('xray') || file.name.toLowerCase().includes('chest')) loadSampleByType('radiology');
+  else loadSampleByType('lab');
+}
+
+function updateCharCount() {
+  const len = document.getElementById('reportText').value.length;
+  const el = document.getElementById('charCount');
+  el.textContent = `${len.toLocaleString()} characters`;
+  el.style.color = len > 8000 ? 'var(--red)' : 'var(--text-3)';
+}
+
+document.getElementById('reportText').addEventListener('input', updateCharCount);
+
+/* Parse flow */
+async function parseReport() {
+  const text = document.getElementById('reportText').value.trim();
+  if (!text && document.getElementById('fileNameDisplay').style.display === 'none') {
+    showToastMsg('⚠️ Please paste a report or upload a file first.', 'warn');
+    return;
+  }
+  const reportText = text || SAMPLES.lab;
+  showLoading();
+  
+  // Animate steps visually while calling backend
+  animateLoadingSteps();
+
+  try {
+    const res = await fetch('http://localhost:3001/api/parse', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: reportText })
+    });
+    const data = await res.json();
+    
+    if (data.success && data.parsedData) {
+      parsedJson = data.parsedData;
+      // Small delay just to let animations finish visually
+      setTimeout(() => {
+        showResult(parsedJson);
+      }, 1500);
+    } else {
+      showToastMsg('⚠️ Parse Error: ' + (data.message || 'Unknown exception'), 'error');
+      showEmpty();
+    }
+  } catch (err) {
+    console.error('API Parse Error:', err);
+    showToastMsg('⚠️ Backend disconnected or API limit reached.', 'error');
+    showEmpty();
+  }
+}
+
+function animateLoadingSteps() {
+  const steps = ['step1','step2','step3','step4','step5'];
+  let i = 0;
+  steps.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active','done');
+  });
+  document.getElementById('step1').classList.add('active');
+
+  const interval = setInterval(() => {
+    if (i < steps.length - 1) {
+      document.getElementById(steps[i]).classList.remove('active');
+      document.getElementById(steps[i]).classList.add('done');
+      i++;
+      document.getElementById(steps[i]).classList.add('active');
+    } else {
+      clearInterval(interval);
+    }
+  }, 400); // slightly slower realistically
+}
+
+function showEmpty() {
+  document.getElementById('outputEmpty').style.display = 'flex';
+  document.getElementById('outputLoading').style.display = 'none';
+  document.getElementById('outputResult').style.display = 'none';
+}
+function showLoading() {
+  document.getElementById('outputEmpty').style.display = 'none';
+  document.getElementById('outputLoading').style.display = 'flex';
+  document.getElementById('outputResult').style.display = 'none';
+}
+function showResult(data) {
+  document.getElementById('outputLoading').style.display = 'none';
+  document.getElementById('outputResult').style.display = 'block';
+  document.getElementById('btnCopyJson').style.display = 'inline-flex';
+  document.getElementById('btnSaveVault').style.display = 'inline-flex';
+  renderResult(data);
+}
+
+function renderResult(d) {
+  // Type badge
+  const typeBadge = document.getElementById('resultTypeBadge');
+  typeBadge.textContent = d.report_type.replace('_', ' ');
+  typeBadge.className = 'result-type-badge type-' + d.report_type.toLowerCase();
+
+  // Meta
+  document.getElementById('rmPatient').textContent = d.patient_name || '—';
+  document.getElementById('rmDoctor').textContent = d.doctor_name || '—';
+  document.getElementById('rmHospital').textContent = d.hospital_name || '—';
+  document.getElementById('rmDate').textContent = d.report_date || '—';
+
+  // Summary
+  document.getElementById('resultSummary').textContent = d.summary;
+
+  // Critical
+  const cb = document.getElementById('criticalBanner');
+  const ci = document.getElementById('criticalItems');
+  if (d.critical_values && d.critical_values.length) {
+    cb.style.display = 'flex';
+    ci.innerHTML = d.critical_values.map(v => `<div class="critical-val">⚠️ ${v}</div>`).join('');
+  } else {
+    cb.style.display = 'none';
+  }
+
+  // Key findings
+  const fl = document.getElementById('findingsList');
+  fl.innerHTML = (d.key_findings || []).map(f => `<li>${f}</li>`).join('');
+
+  // Test results
+  const ts = document.getElementById('testSection');
+  const tbody = document.getElementById('testTableBody');
+  if (d.test_results && d.test_results.length) {
+    ts.style.display = 'block';
+    tbody.innerHTML = d.test_results.map(t => `
+      <tr>
+        <td>${t.test_name}</td>
+        <td class="val-cell">${t.value} <span class="val-unit">${t.unit}</span></td>
+        <td class="range-cell">${t.normal_range}</td>
+        <td><span class="status-chip status-${t.status.toLowerCase()}">${t.status}</span></td>
+      </tr>`).join('');
+  } else {
+    ts.style.display = 'none';
+  }
+
+  // Medications
+  const ms = document.getElementById('medSection');
+  const mg = document.getElementById('medGrid');
+  if (d.medications && d.medications.length) {
+    ms.style.display = 'block';
+    mg.innerHTML = d.medications.map(m => `
+      <div class="med-card">
+        <div class="med-name">💊 ${m.name}</div>
+        <div class="med-detail"><span class="med-lbl">Dosage</span> ${m.dosage}</div>
+        <div class="med-detail"><span class="med-lbl">Frequency</span> ${m.frequency}</div>
+      </div>`).join('');
+  } else {
+    ms.style.display = 'none';
+  }
+
+  // Follow-up
+  const fs = document.getElementById('followupSection');
+  if (d.follow_up_required) {
+    fs.style.display = 'block';
+    document.getElementById('fuNote').textContent = d.follow_up_note || 'Follow-up required.';
+  } else {
+    fs.style.display = 'none';
+  }
+
+  // Tags
+  const tr = document.getElementById('tagsRow');
+  tr.innerHTML = (d.tags || []).map(t => `<span class="result-tag">#${t}</span>`).join('');
+
+  // JSON
+  document.getElementById('jsonOutput').textContent = JSON.stringify(d, null, 2);
+}
+
+function switchView(view) {
+  const sv = document.getElementById('structuredView');
+  const jv = document.getElementById('jsonView');
+  const bs = document.getElementById('btnStructured');
+  const bj = document.getElementById('btnRawJson');
+  if (view === 'structured') {
+    sv.style.display = 'block'; jv.style.display = 'none';
+    bs.classList.add('active'); bj.classList.remove('active');
+  } else {
+    sv.style.display = 'none'; jv.style.display = 'block';
+    bs.classList.remove('active'); bj.classList.add('active');
+  }
+}
+
+function copyJson() {
+  if (!parsedJson) return;
+  navigator.clipboard.writeText(JSON.stringify(parsedJson, null, 2)).then(() => {
+    showToastMsg('✅ JSON copied to clipboard!', 'ok');
+  });
+}
+
+function saveToVault() {
+  showToastMsg('🔐 Requesting patient consent OTP... (Demo Mode)', 'ok');
+  setTimeout(() => showToastMsg('✅ Saved to Health Vault — MH-2026-DEMO', 'ok'), 2200);
+}
+
+function showToastMsg(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `parse-toast parse-toast-${type} show`;
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>

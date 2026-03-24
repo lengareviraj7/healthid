@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>My Health Dashboard — HealthID India</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="patient.css"/>
+</head>
+<body class="dashboard-body">
+
+<!-- Mobile Topbar (shows on phones) -->
+<div class="mob-topbar">
+  <div class="mob-logo">⚕ Health<span class="accent">ID</span></div>
+  <button class="mob-hamburger" id="mobHamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<!-- Mobile sidebar overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Mobile sidebar drawer -->
+<aside class="sidebar-drawer" id="sidebarDrawer">
+  <div class="sidebar-logo" style="padding:1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.6rem;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:.6rem;font-size:1.1rem;font-weight:800;font-family:'Space Grotesk',sans-serif">
+      <div class="logo-icon">⚕</div>Health<span class="accent">ID</span>
+    </div>
+    <button onclick="closeMobileNav()" style="background:none;border:none;color:var(--text-2);font-size:1.2rem;cursor:pointer">✕</button>
+  </div>
+  <nav style="flex:1;padding:1rem .75rem;display:flex;flex-direction:column;gap:.15rem">
+    <a href="patient.html" class="snav-item active"><span class="snav-icon">🏠</span><span>Dashboard</span></a>
+    <a href="#" class="snav-item"><span class="snav-icon">📋</span><span>My Reports</span></a>
+    <a href="#" class="snav-item"><span class="snav-icon">💊</span><span>Medications</span></a>
+    <a href="#" class="snav-item"><span class="snav-icon">💓</span><span>Vitals</span></a>
+    <a href="#" class="snav-item"><span class="snav-icon">🔐</span><span>Consents</span></a>
+    <div class="snav-divider"></div>
+    <a href="#" class="snav-item" onclick="showQR(event);closeMobileNav()"><span class="snav-icon">🪪</span><span>My Health ID / QR</span></a>
+    <a href="#" class="snav-item"><span class="snav-icon">⚙️</span><span>Settings</span></a>
+  </nav>
+  <div style="padding:1rem 1.25rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:.75rem">
+    <div class="su-avatar">RS</div>
+    <div><div class="su-name">Rahul Sharma</div><div class="su-id">MH-2025-48291</div></div>
+    <a href="index.html" class="su-logout" style="margin-left:auto">→</a>
+  </div>
+</aside>
+
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">⚕</div>
+    <span>Health<span class="accent">ID</span></span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="patient.html" class="snav-item active" data-page="dashboard">
+      <span class="snav-icon">🏠</span><span>Dashboard</span>
+    </a>
+    <a href="#" class="snav-item" data-page="reports">
+      <span class="snav-icon">📋</span><span>My Reports</span>
+    </a>
+    <a href="#" class="snav-item" data-page="medications">
+      <span class="snav-icon">💊</span><span>Medications</span>
+    </a>
+    <a href="#" class="snav-item" data-page="vitals">
+      <span class="snav-icon">💓</span><span>Vitals</span>
+    </a>
+    <a href="#" class="snav-item" data-page="family">
+      <span class="snav-icon">👨‍👩‍👧</span><span>Family</span>
+    </a>
+    <a href="#" class="snav-item" data-page="consents">
+      <span class="snav-icon">🔐</span><span>Consents</span>
+    </a>
+    <a href="#" class="snav-item" data-page="insurance">
+      <span class="snav-icon">🛡️</span><span>Insurance</span>
+    </a>
+    <div class="snav-divider"></div>
+    <a href="#" class="snav-item" data-page="myid">
+      <span class="snav-icon">🪪</span><span>My Health ID</span>
+    </a>
+    <a href="#" class="snav-item" data-page="settings">
+      <span class="snav-icon">⚙️</span><span>Settings</span>
+    </a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="su-avatar">RS</div>
+    <div class="su-info">
+      <div class="su-name">Rahul Sharma</div>
+      <div class="su-id">MH-2025-48291</div>
+    </div>
+    <a href="index.html" class="su-logout">→</a>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<main class="dash-main">
+  <div class="dash-topbar">
+    <div>
+      <div class="dash-greeting">Good Morning, Rahul 👋</div>
+      <div class="dash-date">Friday, 14 March 2026</div>
+    </div>
+    <div class="dash-topbar-actions">
+      <div class="notif-bell" id="notifBell">
+        🔔
+        <span class="notif-count">3</span>
+        <div class="notif-dropdown" id="notifDropdown">
+          <div class="nd-header">Notifications</div>
+          <div class="nd-item unread">
+            <div class="nd-icon">📋</div>
+            <div><div class="nd-title">Blood Test Report Uploaded</div><div class="nd-sub">Apollo Hospital · 2 hrs ago</div></div>
+          </div>
+          <div class="nd-item unread">
+            <div class="nd-icon">💊</div>
+            <div><div class="nd-title">Metformin Reminder</div><div class="nd-sub">Take 500mg with dinner · 8 PM</div></div>
+          </div>
+          <div class="nd-item">
+            <div class="nd-icon">✅</div>
+            <div><div class="nd-title">Dr. Mehra Access Expired</div><div class="nd-sub">1-hour access ended · Yesterday</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="lang-switcher">
+        <select id="langSelect">
+          <option value="en">English</option>
+          <option value="hi">हिंदी</option>
+          <option value="mr">मराठी</option>
+        </select>
+      </div>
+      <a href="#" class="btn-primary" onclick="showQR(event)">Show QR Code</a>
+    </div>
+  </div>
+
+  <!-- Health Score + Quick Stats -->
+  <div class="dash-hero-row">
+    <div class="health-score-card">
+      <div class="hs-label">Your Health Score</div>
+      <div class="hs-ring-wrap">
+        <svg viewBox="0 0 160 160" class="hs-ring-svg">
+          <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(0,212,154,0.12)" stroke-width="14"/>
+          <circle cx="80" cy="80" r="68" fill="none" stroke="url(#scoreGrad)" stroke-width="14"
+            stroke-dasharray="360" stroke-dashoffset="65" stroke-linecap="round"
+            transform="rotate(-90 80 80)"/>
+          <defs>
+            <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00d49a"/>
+              <stop offset="100%" stop-color="#3b82f6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="hs-num">82</div>
+      </div>
+      <div class="hs-status">Good</div>
+      <div class="hs-trend">↑ 3 pts from last month</div>
+    </div>
+
+    <div class="quick-stats-grid">
+      <div class="qs-card">
+        <div class="qs-icon" style="color:#ef4444">💓</div>
+        <div class="qs-value">120/80</div>
+        <div class="qs-label">Blood Pressure</div>
+        <div class="qs-sub">mmHg · Normal</div>
+      </div>
+      <div class="qs-card">
+        <div class="qs-icon" style="color:#f59e0b">🩸</div>
+        <div class="qs-value">98</div>
+        <div class="qs-label">Blood Sugar</div>
+        <div class="qs-sub">mg/dL · Normal</div>
+      </div>
+      <div class="qs-card">
+        <div class="qs-icon" style="color:#3b82f6">⚖️</div>
+        <div class="qs-value">72 kg</div>
+        <div class="qs-label">Weight</div>
+        <div class="qs-sub">BMI: 23.1 · Healthy</div>
+      </div>
+      <div class="qs-card">
+        <div class="qs-icon" style="color:#8b5cf6">🌡️</div>
+        <div class="qs-value">98.4°F</div>
+        <div class="qs-label">Temperature</div>
+        <div class="qs-sub">Normal</div>
+      </div>
+    </div>
+
+    <div class="emergency-card-panel">
+      <div class="ecp-header">🆘 Emergency Card</div>
+      <div class="ecp-row"><span class="ecp-label">Blood Group</span><span class="ecp-val blood">B+</span></div>
+      <div class="ecp-row"><span class="ecp-label">Allergies</span><span class="ecp-val">Penicillin</span></div>
+      <div class="ecp-row"><span class="ecp-label">Conditions</span><span class="ecp-val">Type 2 Diabetes</span></div>
+      <div class="ecp-row"><span class="ecp-label">Emergency Contact</span><span class="ecp-val">+91 98765 43210</span></div>
+      <div class="ecp-note">Works offline — always accessible</div>
+    </div>
+  </div>
+
+  <!-- Recent Reports + Vitals Chart -->
+  <div class="dash-mid-row">
+    <div class="reports-panel">
+      <div class="panel-header">
+        <h3>Recent Reports</h3>
+        <a href="#" class="panel-link">View All →</a>
+      </div>
+      <div class="report-list" id="reportList">
+        <div class="report-item">
+          <div class="ri-icon lab">🧪</div>
+          <div class="ri-info">
+            <div class="ri-name">Complete Blood Count</div>
+            <div class="ri-meta">Apollo Hospital · 12 Mar 2026</div>
+          </div>
+          <div class="ri-right">
+            <div class="ri-status normal">Normal</div>
+            <button class="ri-download">↓</button>
+          </div>
+        </div>
+        <div class="report-item">
+          <div class="ri-icon xray">🩻</div>
+          <div class="ri-info">
+            <div class="ri-name">Chest X-Ray</div>
+            <div class="ri-meta">Max Healthcare · 5 Mar 2026</div>
+          </div>
+          <div class="ri-right">
+            <div class="ri-status normal">Normal</div>
+            <button class="ri-download">↓</button>
+          </div>
+        </div>
+        <div class="report-item">
+          <div class="ri-icon rx">💊</div>
+          <div class="ri-info">
+            <div class="ri-name">Diabetes Prescription</div>
+            <div class="ri-meta">Dr. Mehra Clinic · 1 Mar 2026</div>
+          </div>
+          <div class="ri-right">
+            <div class="ri-status rx">Rx</div>
+            <button class="ri-download">↓</button>
+          </div>
+        </div>
+        <div class="report-item">
+          <div class="ri-icon lab">🧪</div>
+          <div class="ri-info">
+            <div class="ri-name">HbA1c Test</div>
+            <div class="ri-meta">SRL Labs · 20 Feb 2026</div>
+          </div>
+          <div class="ri-right">
+            <div class="ri-status attention">Attention</div>
+            <button class="ri-download">↓</button>
+          </div>
+        </div>
+        <div class="report-item">
+          <div class="ri-icon vaccine">💉</div>
+          <div class="ri-info">
+            <div class="ri-name">COVID-19 Booster</div>
+            <div class="ri-meta">Govt. Health Centre · 10 Jan 2026</div>
+          </div>
+          <div class="ri-right">
+            <div class="ri-status normal">Done</div>
+            <button class="ri-download">↓</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vitals Chart -->
+    <div class="vitals-panel">
+      <div class="panel-header">
+        <h3>Vitals Trend</h3>
+        <div class="chart-tabs">
+          <button class="ct active" data-chart="bp">BP</button>
+          <button class="ct" data-chart="sugar">Sugar</button>
+          <button class="ct" data-chart="weight">Weight</button>
+        </div>
+      </div>
+      <div class="chart-area">
+        <canvas id="vitalsChart" width="400" height="220"></canvas>
+      </div>
+      <div class="chart-legend">
+        <span class="cl-dot" style="background:#00d49a"></span> Last 6 months trend
+      </div>
+    </div>
+  </div>
+
+  <!-- Medications + Consents -->
+  <div class="dash-bottom-row">
+    <div class="meds-panel">
+      <div class="panel-header">
+        <h3>Active Medications</h3>
+        <a href="#" class="panel-link">Manage →</a>
+      </div>
+      <div class="med-list">
+        <div class="med-item">
+          <div class="med-icon">💊</div>
+          <div class="med-info">
+            <div class="med-name">Metformin 500mg</div>
+            <div class="med-dose">2x daily · After meals</div>
+          </div>
+          <div class="med-reminder active-med">Active</div>
+        </div>
+        <div class="med-item">
+          <div class="med-icon">💊</div>
+          <div class="med-info">
+            <div class="med-name">Amlodipine 5mg</div>
+            <div class="med-dose">1x daily · Morning</div>
+          </div>
+          <div class="med-reminder active-med">Active</div>
+        </div>
+        <div class="med-item">
+          <div class="med-icon">💊</div>
+          <div class="med-info">
+            <div class="med-name">Vitamin D3 60K IU</div>
+            <div class="med-dose">1x weekly · Sunday</div>
+          </div>
+          <div class="med-reminder refill">Refill Soon</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="consents-panel">
+      <div class="panel-header">
+        <h3>Active Consents</h3>
+        <a href="#" class="panel-link">Manage →</a>
+      </div>
+      <div class="consent-list">
+        <div class="consent-item">
+          <div class="ci-hospital">🏥 Apollo Hospital</div>
+          <div class="ci-info">Full History · Granted 12 Mar</div>
+          <div class="ci-controls">
+            <span class="ci-status active">Active</span>
+            <button class="ci-revoke" onclick="revokeConsent(this)">Revoke</button>
+          </div>
+        </div>
+        <div class="consent-item">
+          <div class="ci-hospital">👨‍⚕️ Dr. R. Mehra</div>
+          <div class="ci-info">View Only · 1-day limit</div>
+          <div class="ci-controls">
+            <span class="ci-status expiring">Expiring</span>
+            <button class="ci-revoke" onclick="revokeConsent(this)">Revoke</button>
+          </div>
+        </div>
+        <div class="consent-item">
+          <div class="ci-hospital">🔬 SRL Diagnostics</div>
+          <div class="ci-info">Lab uploads only · Auto-expire 7 days</div>
+          <div class="ci-controls">
+            <span class="ci-status active">Active</span>
+            <button class="ci-revoke" onclick="revokeConsent(this)">Revoke</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- QR Modal -->
+<div class="modal-overlay" id="qrModal">
+  <div class="modal-box" style="text-align:center">
+    <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+    <h3 style="margin-bottom:.4rem">Your Health ID QR Code</h3>
+    <p style="color:var(--text-2);font-size:.85rem;margin-bottom:1.25rem">Show this to any doctor to instantly share your records.</p>
+    <div class="qr-modal-code">
+      <!-- Real QR image served from backend -->
+      <img id="qrCodeImg" src="" alt="QR Code" style="width:160px;height:160px;border-radius:16px;background:#fff;padding:8px;display:block;margin:0 auto"/>
+    </div>
+    <div class="qr-modal-id" id="qrHealthId" style="margin-top:1rem">—</div>
+    <div class="qr-modal-name" id="qrPatientName" style="margin-bottom:1.25rem">—</div>
+    <div class="qr-modal-btns">
+      <button class="btn-primary" id="downloadCardBtn" onclick="downloadCard()">&#x2193; Download PDF Card</button>
+      <button class="btn-ghost" onclick="shareWhatsApp()">&#128;&#170; WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- Vitals Modal -->
+<div class="modal-overlay" id="vitalsModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('vitalsModal').classList.remove('open')">&#x2715;</button>
+    <h3 style="margin-bottom:.25rem">&#128147; Log Vitals</h3>
+    <p style="color:var(--text-2);font-size:.85rem;margin-bottom:1.5rem">Enter your current readings.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.85rem" id="vitalsFormGrid">
+      <div style="display:flex;flex-direction:column;gap:.3rem">
+        <label style="font-size:.75rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em">BP Systolic</label>
+        <input type="number" id="vBpS" placeholder="120" style="background:var(--bg-2);border:1px solid var(--border-2);color:var(--text);padding:.65rem .85rem;border-radius:10px;font-size:.9rem;font-family:inherit"/>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.3rem">
+        <label style="font-size:.75rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em">BP Diastolic</label>
+        <input type="number" id="vBpD" placeholder="80" style="background:var(--bg-2);border:1px solid var(--border-2);color:var(--text);padding:.65rem .85rem;border-radius:10px;font-size:.9rem;font-family:inherit"/>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.3rem">
+        <label style="font-size:.75rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em">Blood Sugar (mg/dL)</label>
+        <input type="number" id="vSugar" placeholder="98" style="background:var(--bg-2);border:1px solid var(--border-2);color:var(--text);padding:.65rem .85rem;border-radius:10px;font-size:.9rem;font-family:inherit"/>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.3rem">
+        <label style="font-size:.75rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em">Weight (kg)</label>
+        <input type="number" id="vWeight" step="0.1" placeholder="72.0" style="background:var(--bg-2);border:1px solid var(--border-2);color:var(--text);padding:.65rem .85rem;border-radius:10px;font-size:.9rem;font-family:inherit"/>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.3rem">
+        <label style="font-size:.75rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em">Temp (&#xb0;F)</label>
+        <input type="number" id="vTemp" step="0.1" placeholder="98.4" style="background:var(--bg-2);border:1px solid var(--border-2);color:var(--text);padding:.65rem .85rem;border-radius:10px;font-size:.9rem;font-family:inherit"/>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.3rem">
+        <label style="font-size:.75rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em">Pulse (bpm)</label>
+        <input type="number" id="vPulse" placeholder="72" style="background:var(--bg-2);border:1px solid var(--border-2);color:var(--text);padding:.65rem .85rem;border-radius:10px;font-size:.9rem;font-family:inherit"/>
+      </div>
+    </div>
+    <button class="btn-primary" style="width:100%;margin-top:1.25rem;justify-content:center" onclick="saveVitals()">&#128147; Save Vitals</button>
+  </div>
+</div>
+
+
+<!-- Mobile Bottom Nav -->
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+  <a href="patient.html" class="mbn-item active"><span class="mbn-icon">🏠</span>Home</a>
+  <a href="#" class="mbn-item" onclick="showToast('📋 Reports — Coming soon!')"><span class="mbn-icon">📋</span>Reports</a>
+  <a href="#" class="mbn-item" onclick="showQR(event)"><span class="mbn-icon">🪪</span>My ID</a>
+  <a href="#" class="mbn-item" onclick="showToast('💊 Medications — Coming soon!')"><span class="mbn-icon">💊</span>Meds</a>
+  <a href="#" class="mbn-item" onclick="showToast('⚙️ Settings — Coming soon!')"><span class="mbn-icon">⚙️</span>More</a>
+</nav>
+
+<script src="app.js"></script>
+<script>
+  // Mobile nav toggle
+  const mobHam = document.getElementById('mobHamburger');
+  const overlay = document.getElementById('sidebarOverlay');
+  const drawer  = document.getElementById('sidebarDrawer');
+  function openMobileNav()  { drawer.classList.add('open'); overlay.classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeMobileNav() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.style.overflow=''; }
+  if (mobHam) mobHam.addEventListener('click', openMobileNav);
+  if (overlay) overlay.addEventListener('click', closeMobileNav);
+</script>
+</body>
+</html>
